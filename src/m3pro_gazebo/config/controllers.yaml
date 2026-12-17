@@ -1,0 +1,40 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints: [arm1_Joint, arm2_Joint, arm3_Joint, arm4_Joiint, arm5_Joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: true
+    constraints:
+      goal_time: 2.0
+      stopped_velocity_tolerance: 0.1
+      arm1_Joint: {goal: 0.04}
+      arm2_Joint: {goal: 0.04}
+      arm3_Joint: {goal: 0.04}
+      arm4_Joiint: {goal: 0.04}
+      arm5_Joint: {goal: 0.04}
+
+gripper_controller:
+  ros__parameters:
+    joints: [rlink1_Joint, rlink2_Joint, llink1_Joint, llink2_Joint, rlink3_Joint, llink3_Joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 2.0
+      stopped_velocity_tolerance: 0.1
+      rlink1_Joint: {goal: 0.04}
+      rlink2_Joint: {goal: 0.04}
+      llink1_Joint: {goal: 0.04}
+      llink2_Joint: {goal: 0.04}
+      rlink3_Joint: {goal: 0.04}
+      llink3_Joint: {goal: 0.04}

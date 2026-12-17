@@ -1,0 +1,51 @@
+robot_description_kinematics:
+  arm:
+    kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+    kinematics_solver_search_resolution: 0.005
+    kinematics_solver_timeout: 0.1
+    position_only_ik: true
+
+robot_description_planning:
+  default_velocity_scaling_factor: 0.15
+  default_acceleration_scaling_factor: 0.15
+  joint_limits:
+    arm1_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
+    arm2_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
+    arm3_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
+    arm4_Joiint: {has_acceleration_limits: true, max_acceleration: 1.0}
+    arm5_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
+
+planning_pipelines: [ompl]
+default_planning_pipeline: ompl
+ompl:
+  planning_plugins: [ompl_interface/OMPLPlanner]
+  request_adapters:
+    - default_planning_request_adapters/ResolveConstraintFrames
+    - default_planning_request_adapters/ValidateWorkspaceBounds
+    - default_planning_request_adapters/CheckStartStateBounds
+    - default_planning_request_adapters/CheckStartStateCollision
+  response_adapters:
+    - default_planning_response_adapters/AddTimeOptimalParameterization
+    - default_planning_response_adapters/ValidateSolution
+    - default_planning_response_adapters/DisplayMotionPath
+  planner_configs:
+    RRTConnect:
+      type: geometric::RRTConnect
+      range: 0.0
+  arm:
+    planner_configs: [RRTConnect]
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names: [arm_controller]
+  arm_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints: [arm1_Joint, arm2_Joint, arm3_Joint, arm4_Joiint, arm5_Joint]
+
+publish_robot_description_semantic: true
+publish_planning_scene: true
+publish_geometry_updates: true
+publish_state_updates: true
+publish_transforms_updates: true

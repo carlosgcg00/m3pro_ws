@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>m3pro_description</name>
+  <version>0.1.0</version>
+  <description>Geometry and description of the ROSMASTER M3 Pro</description>
+  <maintainer email="m3pro@example.org">M3 Pro Workspace</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

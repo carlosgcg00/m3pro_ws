@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+"""Move the simulated M3 Pro arm or gripper and report the action result."""
+
+import argparse
+import sys
+
+from action_msgs.msg import GoalStatus
+from control_msgs.action import FollowJointTrajectory
+import rclpy
+from rclpy.action import ActionClient
+from trajectory_msgs.msg import JointTrajectoryPoint
+
+from m3pro_description.model import GRIPPER_CLOSED_POSITION, GRIPPER_JOINTS, GRIPPER_OPEN_POSITION
+
+
+def send_trajectory(node, controller, positions):
+    endpoint = f"{controller}/follow_joint_trajectory"
+    client = ActionClient(node, FollowJointTrajectory, endpoint)
+    try:
+        if not client.wait_for_server(timeout_sec=10.0):
+            raise RuntimeError(f"{endpoint} is unavailable. Check that the simulation is running.")
+
+        goal = FollowJointTrajectory.Goal()
+        goal.trajectory.joint_names = list(positions)
+        point = JointTrajectoryPoint(positions=list(positions.values()))
+        point.time_from_start.sec = 2
+        goal.trajectory.points = [point]
+
+        accepted = client.send_goal_async(goal)
+        rclpy.spin_until_future_complete(node, accepted, timeout_sec=5.0)
+        if not accepted.done():
+            raise RuntimeError("The controller did not confirm whether it accepted the goal.")
+        handle = accepted.result()
+        if not handle.accepted:
+            raise RuntimeError("The controller rejected the trajectory.")
+
+        finished = handle.get_result_async()
+        rclpy.spin_until_future_complete(node, finished, timeout_sec=20.0)
+        if not finished.done():
+            cancel = handle.cancel_goal_async()
+            rclpy.spin_until_future_complete(node, cancel, timeout_sec=2.0)
+            raise RuntimeError("The trajectory timed out. A cancellation was requested.")
+
+        response = finished.result()
+        result = response.result
+        if response.status != GoalStatus.STATUS_SUCCEEDED or result.error_code != result.SUCCESSFUL:
+            detail = result.error_string or f"status {response.status}, controller code {result.error_code}"
+            raise RuntimeError(detail)
+    finally:
+        client.destroy()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["flex", "straighten", "open", "close", "demo"])
+    args = parser.parse_args()
+    motions = {
+        "flex": ("arm_controller", {"arm2_Joint": 0.35, "arm3_Joint": 0.50}, "Arm flexed."),
+        "straighten": ("arm_controller", {"arm2_Joint": 0.0, "arm3_Joint": 0.0}, "Arm straightened."),
+        "open": (
+            "gripper_controller",
+            {joint: GRIPPER_OPEN_POSITION * multiplier for joint, multiplier in GRIPPER_JOINTS.items()},
+            "Gripper opened.",
+        ),
+        "close": (
+            "gripper_controller",
+            {joint: GRIPPER_CLOSED_POSITION * multiplier for joint, multiplier in GRIPPER_JOINTS.items()},
+            "Gripper closed.",
+        ),
+    }
+    commands = ["flex", "open", "close"] if args.command == "demo" else [args.command]
+    rclpy.init()
+    node = rclpy.create_node("m3pro_manipulate")
+    try:
+        for command in commands:
+            controller, positions, completed = motions[command]
+            send_trajectory(node, controller, positions)
+            print(completed, flush=True)
+    except RuntimeError as error:
+        print(f"Motion failed: {error}", file=sys.stderr)
+        return 1
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot name="M3Pro">
+  <group name="arm">
+    <chain base_link="base_link" tip_link="Gripping"/>
+  </group>
+  <group_state name="vertical" group="arm">
+    <joint name="arm1_Joint" value="0"/>
+    <joint name="arm2_Joint" value="0"/>
+    <joint name="arm3_Joint" value="0"/>
+    <joint name="arm4_Joiint" value="0"/>
+    <joint name="arm5_Joint" value="0"/>
+  </group_state>
+  <group_state name="flexionado" group="arm">
+    <joint name="arm1_Joint" value="0"/>
+    <joint name="arm2_Joint" value="0.35"/>
+    <joint name="arm3_Joint" value="0.50"/>
+    <joint name="arm4_Joiint" value="0"/>
+    <joint name="arm5_Joint" value="0"/>
+  </group_state>
+  <disable_collisions link1="base_link" link2="arm_base_Link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="Camera" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="lwheel1" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="lwheel2" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="rwheel1" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="rwheel2" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="arm1" reason="Adjacent"/>
+  <disable_collisions link1="arm_base_Link" link2="arm1" reason="Adjacent"/>
+  <disable_collisions link1="arm1" link2="arm2" reason="Adjacent"/>
+  <disable_collisions link1="arm2" link2="arm3" reason="Adjacent"/>
+  <disable_collisions link1="arm3" link2="arm4" reason="Adjacent"/>
+  <disable_collisions link1="arm4" link2="arm5" reason="Adjacent"/>
+  <disable_collisions link1="arm4" link2="DCW2" reason="Adjacent"/>
+  <disable_collisions link1="arm5" link2="DCW2" reason="Adjacent"/>
+  <disable_collisions link1="arm5" link2="Gripping" reason="Adjacent"/>
+  <!-- Contacts internal to the vendor gripper linkage in its open or closed configurations. -->
+  <disable_collisions link1="Gripping" link2="llink1" reason="GripperLinkage"/>
+  <disable_collisions link1="Gripping" link2="llink3" reason="GripperLinkage"/>
+  <disable_collisions link1="Gripping" link2="rlink3" reason="GripperLinkage"/>
+  <disable_collisions link1="arm5" link2="rlink1" reason="GripperLinkage"/>
+  <disable_collisions link1="llink1" link2="llink2" reason="GripperLinkage"/>
+  <disable_collisions link1="llink1" link2="rlink1" reason="GripperLinkage"/>
+  <disable_collisions link1="llink1" link2="llink3" reason="GripperLinkage"/>
+  <disable_collisions link1="llink2" link2="llink3" reason="GripperLinkage"/>
+  <disable_collisions link1="llink2" link2="rlink2" reason="ClosedFingerContact"/>
+  <disable_collisions link1="rlink1" link2="rlink2" reason="GripperLinkage"/>
+  <disable_collisions link1="rlink1" link2="rlink3" reason="GripperLinkage"/>
+  <disable_collisions link1="rlink2" link2="rlink3" reason="GripperLinkage"/>
+</robot>

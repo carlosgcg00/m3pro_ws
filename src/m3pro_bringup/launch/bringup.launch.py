@@ -1,0 +1,62 @@
+"""Run the simulation with Nav2 and optional RViz."""
+from ament_index_python.packages import get_package_prefix, get_package_share_path
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    local = get_package_share_path("m3pro_bringup")
+    gazebo = get_package_share_path("m3pro_gazebo")
+    nav2 = get_package_share_path("nav2_bringup")
+    arguments = [
+        DeclareLaunchArgument("gui", default_value="true", description="Show the Gazebo window."),
+        DeclareLaunchArgument("rviz", default_value="true", description="Start RViz for navigation."),
+        DeclareLaunchArgument(
+            "rviz_config", default_value=str(local / "rviz" / "navigation.rviz"),
+            description="Path to the RViz configuration file.",
+        ),
+        DeclareLaunchArgument(
+            "slam", default_value="false", choices=["true", "false", "True", "False"],
+            description="Build a map with SLAM Toolbox.",
+        ),
+        DeclareLaunchArgument(
+            "map", default_value=str(local / "maps" / "demo_room.yaml"),
+            description="Absolute path to the occupancy map YAML used for localization.",
+        ),
+        DeclareLaunchArgument(
+            "params_file", default_value=str(local / "config" / "nav2.yaml"),
+            description="Path to the Nav2 and localization or SLAM parameters.",
+        ),
+        DeclareLaunchArgument(
+            "world", default_value=str(gazebo / "worlds" / "demo_room.sdf"),
+            description="Path to the Gazebo world SDF.",
+        ),
+        DeclareLaunchArgument("world_name", default_value="demo_room", description="World name declared in the SDF."),
+    ]
+    processes = [
+        SetEnvironmentVariable("M3PRO_INSTALL_PREFIX", get_package_prefix("m3pro_description")),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(gazebo / "launch" / "simulation.launch.py")),
+            launch_arguments={key: LaunchConfiguration(key) for key in ("gui", "world", "world_name")}.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(nav2 / "launch" / "bringup_launch.py")),
+            launch_arguments={
+                "slam": PythonExpression(["'", LaunchConfiguration("slam"), "'.lower() == 'true'"]),
+                "map": LaunchConfiguration("map"),
+                "params_file": LaunchConfiguration("params_file"), "use_sim_time": "true",
+                "use_composition": "False", "autostart": "true",
+            }.items(),
+        ),
+        Node(
+            package="rviz2", executable="rviz2", name="rviz2",
+            arguments=["-d", LaunchConfiguration("rviz_config")],
+            parameters=[{"use_sim_time": True}],
+            condition=IfCondition(LaunchConfiguration("rviz")),
+        ),
+    ]
+    return LaunchDescription([*arguments, GroupAction(processes)])

@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!LICENSE
+!docker/
+!docker/entrypoint.sh
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
