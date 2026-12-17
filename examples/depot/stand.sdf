@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="soporte_cubo">
+    <static>true</static>
+    <link name="soporte">
+      <collision name="collision">
+        <geometry><box><size>0.02 0.02 0.22</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.02 0.02 0.22</size></box></geometry>
+        <material><ambient>0.2 0.4 0.8 1</ambient><diffuse>0.2 0.4 0.8 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

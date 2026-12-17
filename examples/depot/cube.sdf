@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="cubo_30mm">
+    <link name="cube">
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>0.00000225</ixx>
+          <iyy>0.00000225</iyy>
+          <izz>0.00000225</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.03 0.03 0.03</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.03 0.03 0.03</size></box>
+        </geometry>
+        <material>
+          <ambient>1 0.24 0.01 1</ambient>
+          <diffuse>1 0.24 0.01 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

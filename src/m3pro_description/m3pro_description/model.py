@@ -27,6 +27,10 @@ WHEELS = {
     "back_right": ("rwheel2", "1 -1 0"),
 }
 GZ_NAMESPACE = "http://gazebosim.org/schemas"
+CAMERA_LINK = "DCW2"
+# The lens faces +X on the camera housing. Place the origin in front of the mesh.
+CAMERA_POSITION = "0.014 0 0"
+CAMERA_OPTICAL_FRAME = "m3pro_camera_optical_frame"
 
 
 def robot_model():
@@ -67,6 +71,11 @@ def robot_model():
                 effort=gripper_limit.attrib["effort"], velocity=gripper_limit.attrib["velocity"],
             )
     robot.find("joint[@name='Camera_Joint']").set("type", "fixed")
+    ET.SubElement(robot, "link", name=CAMERA_OPTICAL_FRAME)
+    optical_joint = ET.SubElement(robot, "joint", name="m3pro_camera_optical_joint", type="fixed")
+    ET.SubElement(optical_joint, "origin", xyz=CAMERA_POSITION, rpy="-1.57079632679 0 -1.57079632679")
+    ET.SubElement(optical_joint, "parent", link=CAMERA_LINK)
+    ET.SubElement(optical_joint, "child", link=CAMERA_OPTICAL_FRAME)
     add_control_interfaces(robot)
     return robot
 
@@ -101,6 +110,23 @@ def simulation_model(robot, controller_config):
     share = get_package_share_path("m3pro_description")
     for mesh in robot.findall(".//mesh"):
         mesh.set("filename", (share / "meshes" / Path(mesh.attrib["filename"]).name).as_uri())
+
+    camera_mount = ET.SubElement(robot, "gazebo", reference=CAMERA_LINK)
+    camera_mount.append(ET.fromstring(f"""
+    <sensor name="wrist_rgbd" type="rgbd_camera">
+      <pose>{CAMERA_POSITION} 0 0 0</pose>
+      <topic>/m3pro/camera</topic>
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <camera>
+        <camera_info_topic>/m3pro/camera/camera_info</camera_info_topic>
+        <optical_frame_id>{CAMERA_OPTICAL_FRAME}</optical_frame_id>
+        <horizontal_fov>1.45</horizontal_fov>
+        <image><width>640</width><height>400</height><format>R8G8B8</format></image>
+        <clip><near>0.15</near><far>5.0</far></clip>
+      </camera>
+    </sensor>
+    """))
 
     with TemporaryDirectory() as directory:
         urdf = Path(directory) / "robot.urdf"

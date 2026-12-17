@@ -47,6 +47,7 @@ def start(context):
             arguments=[
                 "joint_state_broadcaster", "arm_controller", "gripper_controller",
                 "--controller-manager-timeout", "45",
+                "--switch-timeout", "20",
             ],
         ),
     ]

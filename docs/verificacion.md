@@ -15,8 +15,11 @@ Reference environment checked on 15/12/2026. Ubuntu 24.04.5 on WSL2, ROS 2 Jazzy
 | MoveIt 2 with OMPL | `MoveGroup` planned and executed the flexion. In the regression check with the gripper closed, the elbow reached 0.488 rad for a 0.50 rad target. |
 | Graphical startup | Gazebo and RViz started according to their logs. RViz reported a GLSL shader message while loading the map on WSLg. Both processes and Nav2 continued running. |
 | Docker Desktop on WSL2 (16/12/2026) | The image built all four packages. In headless mode, Gazebo spawned the robot, `/scan` returned a message with frame `sim_laser`, Nav2 reached its active state, and `manipulate demo` completed all three movements. The WSLg launch also started Gazebo and initialized RViz OpenGL with software rendering. |
+| Simulated RGB-D camera (17/12/2026) | In headless Depot, ROS received 640 × 400 RGB (`rgb8`), depth (`32FC1`), and camera-intrinsics messages. All three used `m3pro_camera_optical_frame`. Moving the arm moved the optical frame in TF and changed the RGB view from above the robot to the aisle ahead. |
+| Depot cube pickup (17/12/2026) | Gazebo started with the locally cached Depot model and Nav2 became active. With the robot in its initial pose, `bash examples/depot/pick_cube.sh --fast` raised the cube from 0.235 m to 0.267 m. Gazebo's cube pose was used to verify the pickup after the gripper reported a closing tolerance error. |
+| Mecanum base commands (17/12/2026) | Odometry confirmed forward and reverse, lateral travel in both directions, both forward diagonals, and rotation in both directions. Each run ended with a zero velocity command, after which all measured velocity components were below 0.02 in their respective units. |
 
-The checks cover the Gazebo software stack, a virtual LiDAR, and the demo world. Physical hardware, cameras, object grasping, multi-robot support, and endurance testing are outside this verification. MoveIt may log `No 3D sensor plugin(s) defined for octomap updates` because its scene uses the robot geometry and explicitly added objects.
+The pickup check covers the supplied cube on its stand and the documented arm poses. MoveIt may log `No 3D sensor plugin(s) defined for octomap updates` because its scene uses the robot geometry and explicitly added objects.
 
 To check another installation, follow the [usage guide](uso.md) and run:
 

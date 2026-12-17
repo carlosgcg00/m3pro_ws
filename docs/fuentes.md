@@ -20,9 +20,13 @@
 | [Jazzy troubleshooting for Wayland](https://docs.ros.org/en/jazzy/How-To-Guides/Installation-Troubleshooting.html#cannot-start-rviz2) | Running Qt on XWayland if RViz fails to start | 15/12/2026 |
 | [Official ROS Docker image](https://hub.docker.com/_/ros) | Jazzy ROS Base on Ubuntu Noble for the container | 16/12/2026 |
 | [Docker Desktop CLI](https://docs.docker.com/desktop/features/desktop-cli/) | Docker Desktop commands on the reference WSL machine | 16/12/2026 |
+| [Open Robotics Depot model archive](https://fuel.gazebosim.org/1.0/openrobotics/models/depot/tip/depot.zip) | Downloaded on demand for the Depot example | 17/12/2026 |
+| [Gazebo Fuel documentation](https://gazebosim.org/docs/harmonic/fuel_insert/) | Model retrieval and use in Gazebo Harmonic | 17/12/2026 |
+| [ROS Jazzy image viewer](https://github.com/ros-perception/image_pipeline/blob/jazzy/image_view/src/image_view_node.cpp#L229-L257) | Right-click capture from the camera topic | 17/12/2026 |
 
 ## Inventory
 
 - The workspace retains the [vendor URDF](../src/m3pro_description/urdf/M3Pro.urdf), [STL files](../src/m3pro_description/meshes), and [license](../src/m3pro_description/LICENSE). The URDF and meshes were checked byte for byte against the original GitHub archive. The temporary archive had SHA-256 `21fe6a3665aeb600745247c9c5414f618f4f05db8862102186bbb692071ddd34`. The archive, extracted upstream tree, and old generated test models were removed.
 - The navigation YAML and RViz configuration derive from `nav2_bringup`, distributed under Apache-2.0. The demo world and map were created for this project.
+- The Depot example uses the world template from `nav2_minimal_tb4_sim` and the matching occupancy map from `nav2_bringup`. Its Fuel model is cached locally by `examples/depot/prepare_world.sh`. The pickup cube and stand are defined in this repository.
 - The reference machine already had Jazzy, Gazebo Harmonic, Nav2, SLAM Toolbox, RViz, MoveIt 2, and ros2_control. The package manifests list the dependencies. See the [README](../README.md) to install them on another machine.

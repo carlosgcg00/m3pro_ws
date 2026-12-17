@@ -91,6 +91,18 @@ ros2 launch m3pro_bringup bringup.launch.py rviz_config:=/absolute/path/navigati
 
 Profiles used for navigation should use `map` as the fixed frame and the M3 Pro topic names, including `/robot_description`, `/map`, and `/scan`. The MoveIt window has its own profile for the arm.
 
+### View the simulated camera
+
+In the navigation RViz window, enable **RGB Camera** or **Depth Camera** in **Displays**. The simulated sensor follows the vendor's `DCW2` mount on the arm's `arm4` link, above the gripper. The camera renders 640 × 400 frames at 10 Hz of simulation time when a subscriber requests them.
+
+| Topic | Message | Data |
+| --- | --- | --- |
+| `/camera/color/image_raw` | `sensor_msgs/msg/Image` | RGB images |
+| `/camera/depth/image_raw` | `sensor_msgs/msg/Image` | Depth in metres (`32FC1`) |
+| `/camera/color/camera_info` | `sensor_msgs/msg/CameraInfo` | Image dimensions and camera intrinsics |
+
+Use `ros2 topic list -t | grep /camera/` to see the streams and `ros2 topic echo --once /camera/color/camera_info` to inspect the intrinsics.
+
 ## Move the arm and the gripper
 
 With the original bringup launch running, issue these commands from a second sourced terminal:
