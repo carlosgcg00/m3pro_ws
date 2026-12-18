@@ -6,20 +6,94 @@ Yahboom publishes its ROS 2 Humble documentation for the physical robot in the [
 
 ## Install
 
-Start with [ROS 2 Jazzy Desktop on Ubuntu 24.04](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). WSL2 uses WSLg for the graphical windows. Run these commands from the repository root:
+### Install ROS 2 Jazzy Desktop
+
+Follow these steps on Ubuntu 24.04 if Jazzy is not installed yet. Use a UTF-8 locale and the Ubuntu Universe repository. On WSL2, Gazebo and RViz use WSLg for their windows. [Official Jazzy installation guide](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
+
+```bash
+sudo apt update
+sudo apt install curl software-properties-common
+sudo add-apt-repository universe
+
+ros_apt_release="$(curl -fsSL -o /dev/null -w '%{url_effective}' \
+  https://github.com/ros-infrastructure/ros-apt-source/releases/latest)"
+ros_apt_version="${ros_apt_release##*/}"
+ros_apt_deb="$(mktemp --suffix=.deb)"
+curl -fL -o "$ros_apt_deb" \
+  "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ros_apt_version}/ros2-apt-source_${ros_apt_version}.noble_all.deb" &&
+  sudo dpkg -i "$ros_apt_deb"
+
+sudo apt update
+sudo apt install ros-jazzy-desktop
+source /opt/ros/jazzy/setup.bash
+echo "$ROS_DISTRO"  # Expected output: jazzy
+```
+
+### Install dependencies
+
+**ROS 2 packages, RViz, TF2, and build tools**
+
+```bash
+sudo apt update
+sudo apt install ros-jazzy-rviz2 ros-jazzy-tf2-ros \
+  ros-jazzy-robot-state-publisher ros-jazzy-ament-index-python \
+  ros-jazzy-launch ros-jazzy-launch-ros ros-jazzy-rclpy
+sudo apt install build-essential cmake python3-colcon-common-extensions \
+  python3-rosdep python3-yaml ros-jazzy-ament-cmake ros-jazzy-ament-cmake-python
+```
+
+**Gazebo Harmonic and robot control**
+
+Jazzy's `ros-gz-sim` installs the compatible Gazebo Harmonic simulator through ROS vendor packages. Use the ROS 2 APT repository for this setup. [Gazebo installation guide for ROS 2](https://gazebosim.org/docs/harmonic/ros_installation/)
+
+```bash
+sudo apt install ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge
+sudo apt install ros-jazzy-gz-ros2-control ros-jazzy-controller-manager \
+  ros-jazzy-ros2controlcli ros-jazzy-joint-state-broadcaster \
+  ros-jazzy-joint-trajectory-controller ros-jazzy-control-msgs \
+  ros-jazzy-trajectory-msgs ros-jazzy-action-msgs
+```
+
+**Nav2 and SLAM Toolbox**
+
+Nav2 and AMCL navigate on the supplied maps. SLAM Toolbox builds new maps with `slam:=true`. The Depot occupancy map comes with `ros-jazzy-nav2-bringup`.
+
+```bash
+sudo apt install ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox
+```
+
+**MoveIt 2 for arm planning**
+
+```bash
+sudo apt install ros-jazzy-moveit-ros-move-group ros-jazzy-moveit-kinematics \
+  ros-jazzy-moveit-planners-ompl ros-jazzy-moveit-simple-controller-manager \
+  ros-jazzy-moveit-ros-visualization
+```
+
+**Depot and PNG captures**
+
+Install the first line for the Depot world example and the second for saving RGB images from the ROS image viewer. The bundled demo room and RViz camera displays work with the packages above.
+
+```bash
+sudo apt install curl unzip ros-jazzy-xacro ros-jazzy-nav2-minimal-tb4-sim
+sudo apt install ros-jazzy-image-view
+```
+
+### Verify dependencies and build
+
+Run these commands from the repository root.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-sudo apt install python3-colcon-common-extensions python3-rosdep
 # Run only if rosdep has never been initialized on this machine.
 sudo rosdep init
 rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
+rosdep check --from-paths src --ignore-src --rosdistro jazzy
 colcon build --base-paths src --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
 source install/local_setup.bash
 ```
 
-The repository includes the URDF, meshes, world and map. The package manifests list the ROS dependencies for `rosdep`.
+The repository includes the URDF, meshes, demo world, and map. The package manifests define the dependencies checked by `rosdep`.
 
 ## Run with Docker
 
@@ -123,10 +197,9 @@ arm_joint arm1_Joint   0.0     # Point forward again
 
 ### See the camera and save a photo
 
-In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [RGB and depth topics](docs/uso.md#view-the-simulated-camera)
+In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [Installation dependencies](#install-dependencies) · [RGB and depth topics](docs/uso.md#view-the-simulated-camera)
 
 ```bash
-sudo apt install ros-jazzy-image-view  # If image_view is missing
 ros2 run image_view image_view --ros-args \
   -r image:=/camera/color/image_raw \
   -p filename_format:="$PWD/m3pro_camera_$(date +%Y%m%d_%H%M%S)_%04i.png"
@@ -136,10 +209,9 @@ The PNG is saved in the directory where you run the viewer. To capture the Gazeb
 
 ### Launch Depot and pick up a cube
 
-Depot is a larger warehouse with an occupancy map supplied by Nav2. The first run downloads about 82 MB from Gazebo Fuel and caches the model under `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. [Sources and downloads](docs/fuentes.md)
+Depot uses the occupancy map (`maps/depot.yaml` and `maps/depot.pgm`) from `ros-jazzy-nav2-bringup` and the Gazebo world template from `ros-jazzy-nav2-minimal-tb4-sim`. The first run downloads about 82 MB from Gazebo Fuel and caches the model under `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. [Installation dependencies](#install-dependencies) · [Sources and downloads](docs/fuentes.md)
 
 ```bash
-sudo apt install curl unzip ros-jazzy-nav2-minimal-tb4-sim
 world="$(bash examples/depot/prepare_world.sh)" && \
   ros2 launch m3pro_bringup bringup.launch.py \
     world:="$world" world_name:=depot \
