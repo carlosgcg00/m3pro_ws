@@ -18,7 +18,6 @@
     <joint name="arm5_Joint" value="0"/>
   </group_state>
   <disable_collisions link1="base_link" link2="arm_base_Link" reason="Adjacent"/>
-  <disable_collisions link1="base_link" link2="Camera" reason="Adjacent"/>
   <disable_collisions link1="base_link" link2="lwheel1" reason="Adjacent"/>
   <disable_collisions link1="base_link" link2="lwheel2" reason="Adjacent"/>
   <disable_collisions link1="base_link" link2="rwheel1" reason="Adjacent"/>

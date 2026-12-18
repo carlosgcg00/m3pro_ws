@@ -11,7 +11,7 @@
 ## Jazzy and Gazebo Harmonic simulation
 
 - [Installation and launch commands](README.md) for native Ubuntu or Docker.
-- [Humble-to-Jazzy adaptation](docs/migracion-jazzy.md) for the simulation architecture and differences from the physical robot.
-- [Usage guide](docs/uso.md) for maps, RViz, arm motion, and gripper control.
-- [Sources, downloads, and licenses](docs/fuentes.md) for the pinned URDF and mesh source and the Gazebo, Nav2, and MoveIt 2 references.
-- [Verification notes](docs/verificacion.md) for the tested configurations and results.
+- [Humble-to-Jazzy adaptation](docs/rosmaster-m3-pro/migracion-jazzy.md) for the simulation architecture and differences from the physical robot.
+- [Usage guide](docs/rosmaster-m3-pro/uso.md) for maps, RViz, arm motion, and gripper control.
+- [Sources, downloads, and licenses](docs/rosmaster-m3-pro/fuentes.md) for the pinned URDF and mesh source and the Gazebo, Nav2, and MoveIt 2 references.
+- [Verification notes](docs/rosmaster-m3-pro/verificacion.md) for the tested configurations and results.

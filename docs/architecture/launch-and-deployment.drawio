@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" compressed="false">
+  <diagram id="launch-and-deployment" name="Launch and deployment">
+    <mxGraphModel adaptiveColors="none" page="1" pageWidth="1280" pageHeight="750" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="1280" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="ROSMASTER M3 PRO  /  ROS 2 JAZZY + GAZEBO HARMONIC" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#315B8D;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="20" width="1200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Launch and deployment" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=36;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="46" width="1200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Ubuntu 24.04 host or Docker container · One simulation launcher per session" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#475C76;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="96" width="1220" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Launch entry points" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="145" width="1224" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;m3pro_bringup · bringup.launch.py&lt;/b&gt;&lt;br&gt;Default launcher for navigation" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="27" y="65" width="344" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;m3pro_gazebo · simulation.launch.py&lt;/b&gt;&lt;br&gt;Also runs on its own for manual operation" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="466" y="65" width="342" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;m3pro_moveit · arm.launch.py&lt;/b&gt;&lt;br&gt;Separate launch with simulation running" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="880" y="65" width="316" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;b&gt;Nav2 + optional RViz&lt;/b&gt;&lt;br&gt;slam:=false AMCL · slam:=true SLAM Toolbox" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=15;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="27" y="164" width="344" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;Gazebo, bridge and state publisher&lt;/b&gt;&lt;br&gt;gui:=false uses server-only headless rendering" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=15;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="466" y="164" width="342" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;move_group + optional moveit_rviz&lt;/b&gt;&lt;br&gt;rviz:=false omits the planning window" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=15;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="880" y="164" width="316" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c6" source="c7" target="c8" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c6" source="c7" target="c10" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c6" source="c8" target="c11" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c6" source="c9" target="c12" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="Simulation startup requests" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="415" width="1224" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;Model generation&lt;/b&gt;&lt;br&gt;URDF and simulated SDF" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F2F5F9;strokeColor=#8392A7;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c17" vertex="1">
+          <mxGeometry x="27" y="66" width="235" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;b&gt;ros_gz_sim create&lt;/b&gt;&lt;br&gt;Spawn m3pro in world" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c17" vertex="1">
+          <mxGeometry x="315" y="66" width="215" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;b&gt;Gazebo server&lt;/b&gt;&lt;br&gt;Model hosts gz_ros2_control" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c17" vertex="1">
+          <mxGeometry x="644" y="66" width="230" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;b&gt;Controller spawner&lt;/b&gt;&lt;br&gt;Waits for controller manager" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c17" vertex="1">
+          <mxGeometry x="973" y="66" width="224" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c17" source="c18" target="c19" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="Spawn request" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c17" source="c19" target="c20" edge="1">
+          <mxGeometry relative="1" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="Load + activate" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="c17" source="c21" target="c20" edge="1">
+          <mxGeometry relative="1" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="Docker defaults to bringup.launch.py gui:=false rviz:=false. Nav2 uses separate processes, lifecycle autostart and simulation time." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#475C76;fontStyle=0;" parent="c17" vertex="1">
+          <mxGeometry x="28" y="143" width="1170" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="Legend" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="29" y="640" width="140" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="28" y="674" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="Launch entry point" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="67" y="672" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="222" y="674" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="ROS component" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="261" y="672" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F2F5F9;strokeColor=#8392A7;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="416" y="674" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="Data / configuration" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="455" y="672" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="610" y="674" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="Gazebo system / sensor" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="649" y="672" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="804" y="672" width="29" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="Named subsystem or process" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="841" y="672" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="711" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="68" y="711" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;" parent="1" source="c37" target="c38" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="Launch or input dependency" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="78" y="697" width="295" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="340" y="711" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="380" y="711" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="c41" target="c42" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="Startup request" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="390" y="697" width="295" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

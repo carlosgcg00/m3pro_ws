@@ -1,3 +1,9 @@
 [submodule "submodules/ros2-engineering-skills"]
 	path = submodules/ros2-engineering-skills
 	url = https://github.com/dbwls99706/ros2-engineering-skills.git
+[submodule "submodules/drawio-mcp"]
+	path = submodules/drawio-mcp
+	url = https://github.com/jgraph/drawio-mcp.git
+[submodule "submodules/ros2-architecture-design-drawio-skill"]
+	path = submodules/ros2-architecture-design-drawio-skill
+	url = git@github.com:carlosgcg00/ros2-architecture-design-drawio-skill.git

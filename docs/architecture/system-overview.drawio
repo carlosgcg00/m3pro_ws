@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" compressed="false">
+  <diagram id="system-overview" name="System overview">
+    <mxGraphModel adaptiveColors="none" page="1" pageWidth="1280" pageHeight="745" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="1280" height="745" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="ROSMASTER M3 PRO  /  ROS 2 JAZZY + GAZEBO HARMONIC" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#315B8D;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="20" width="1200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="System overview" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=36;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="46" width="1200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="The Jazzy workspace simulates the Mecanum base, wrist RGB-D camera, LiDAR, arm and gripper." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#475C76;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="96" width="1220" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Operator tools" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="150" width="246" height="444" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="ROS 2 nodes and bridge" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="306" y="150" width="532" height="444" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Gazebo server process" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="870" y="150" width="382" height="444" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;Navigation RViz / client&lt;/b&gt;&lt;br&gt;Sends a pose goal" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="18" y="76" width="210" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;b&gt;Nav2&lt;/b&gt;&lt;br&gt;AMCL or SLAM Toolbox" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c7" vertex="1">
+          <mxGeometry x="32" y="76" width="204" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;parameter_bridge&lt;/b&gt;&lt;br&gt;Base velocity output" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#FFF2D8;strokeColor=#AE7C31;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c7" vertex="1">
+          <mxGeometry x="323" y="76" width="172" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;MecanumDrive&lt;/b&gt;&lt;br&gt;Drives four wheels and produces odometry" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c8" vertex="1">
+          <mxGeometry x="34" y="76" width="314" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Simulated LiDAR and RGB-D&lt;/b&gt;&lt;br&gt;Scan, images and camera intrinsics" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c8" vertex="1">
+          <mxGeometry x="34" y="198" width="314" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;b&gt;parameter_bridge&lt;/b&gt;&lt;br&gt;Sensor inputs" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#FFF2D8;strokeColor=#AE7C31;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c7" vertex="1">
+          <mxGeometry x="323" y="198" width="172" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;b&gt;Nav2 and RViz&lt;/b&gt;&lt;br&gt;LiDAR input and sensor displays" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c7" vertex="1">
+          <mxGeometry x="32" y="198" width="204" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;MoveIt RViz&lt;/b&gt;&lt;br&gt;Plans and executes arm motion" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c6" vertex="1">
+          <mxGeometry x="18" y="320" width="210" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="&lt;b&gt;move_group&lt;/b&gt;&lt;br&gt;Optional arm planning" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c7" vertex="1">
+          <mxGeometry x="32" y="320" width="204" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;gz_ros2_control&lt;/b&gt;&lt;br&gt;Controller manager, arm, gripper and joint state broadcaster" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c8" vertex="1">
+          <mxGeometry x="34" y="320" width="314" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="c9" target="c10" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="/cmd_vel" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c7" source="c10" target="c11" edge="1">
+          <mxGeometry relative="1" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="c11" target="c12" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" source="c13" target="c14" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="c7" source="c14" target="c15" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="c16" target="c17" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="c17" target="c18" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="The two parameter_bridge blocks show separate flows through one process. Manual tools can send base, arm and gripper commands directly.&lt;br&gt;robot_state_publisher uses /joint_states to publish robot link transforms." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#475C76;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="29" y="599" width="1220" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="Legend" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="29" y="635" width="140" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#F1EAFE;strokeColor=#8366AF;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="28" y="669" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="Client / operator" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="67" y="667" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="222" y="669" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="ROS component" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="261" y="667" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#FFF2D8;strokeColor=#AE7C31;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="416" y="669" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="ROS–Gazebo bridge" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="455" y="667" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
+          <mxGeometry x="610" y="669" width="31" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="Gazebo system / sensor" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="649" y="667" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="804" y="667" width="29" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="Named subsystem or process" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="841" y="667" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="28" y="706" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="68" y="706" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;" parent="1" source="c38" target="c39" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="Topic / data direction" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="78" y="692" width="295" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="340" y="706" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="380" y="706" width="1" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="c42" target="c43" edge="1">
+          <mxGeometry relative="1" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="Action goal → server" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="390" y="692" width="295" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

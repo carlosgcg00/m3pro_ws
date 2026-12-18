@@ -110,7 +110,7 @@ In a second terminal, move the simulated arm and gripper:
 docker exec m3pro m3pro-entrypoint ros2 run m3pro_gazebo manipulate demo
 ```
 
-The image includes the workspace and its dependencies. See the [Docker usage guide](docs/uso.md#docker) for WSLg windows, inspection commands, and shutdown.
+The image includes the workspace and its dependencies. See the [Docker usage guide](docs/rosmaster-m3-pro/uso.md#docker) for WSLg windows, inspection commands, and shutdown.
 
 ## Run and try the robot
 
@@ -197,7 +197,7 @@ arm_joint arm1_Joint   0.0     # Point forward again
 
 ### See the camera and save a photo
 
-In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [Installation dependencies](#install-dependencies) · [RGB and depth topics](docs/uso.md#view-the-simulated-camera)
+In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [Installation dependencies](#install-dependencies) · [RGB and depth topics](docs/rosmaster-m3-pro/uso.md#view-the-simulated-camera)
 
 ```bash
 ros2 run image_view image_view --ros-args \
@@ -209,7 +209,7 @@ The PNG is saved in the directory where you run the viewer. To capture the Gazeb
 
 ### Launch Depot and pick up a cube
 
-Depot uses the occupancy map (`maps/depot.yaml` and `maps/depot.pgm`) from `ros-jazzy-nav2-bringup` and the Gazebo world template from `ros-jazzy-nav2-minimal-tb4-sim`. The first run downloads about 82 MB from Gazebo Fuel and caches the model under `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. [Installation dependencies](#install-dependencies) · [Sources and downloads](docs/fuentes.md)
+Depot uses the occupancy map (`maps/depot.yaml` and `maps/depot.pgm`) from `ros-jazzy-nav2-bringup` and the Gazebo world template from `ros-jazzy-nav2-minimal-tb4-sim`. The first run downloads about 82 MB from Gazebo Fuel and caches the model under `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. [Installation dependencies](#install-dependencies) · [Sources and downloads](docs/rosmaster-m3-pro/fuentes.md)
 
 ```bash
 world="$(bash examples/depot/prepare_world.sh)" && \
@@ -228,9 +228,9 @@ The script spawns a 30 mm cube and its stand, then opens, approaches, closes and
 
 ### Stop the launch
 
-Use **Ctrl+C** in the terminal running the launcher. Run `./stop.sh --dry-run` to see which processes belong to this checkout and `./stop.sh` to stop them. [Stopping the simulation](docs/uso.md#stop-the-simulation)
+Use **Ctrl+C** in the terminal running the launcher. Run `./stop.sh --dry-run` to see which processes belong to this checkout and `./stop.sh` to stop them. [Stopping the simulation](docs/rosmaster-m3-pro/uso.md#stop-the-simulation)
 
-Earlier tests also covered a completed Nav2 goal, a custom occupancy map, SLAM map generation, MoveIt trajectory execution, and Docker on WSL2. [Test results](docs/verificacion.md)
+Earlier tests also covered a completed Nav2 goal, a custom occupancy map, SLAM map generation, MoveIt trajectory execution, and Docker on WSL2. [Test results](docs/rosmaster-m3-pro/verificacion.md)
 
 ## Packages and documentation
 
@@ -241,8 +241,12 @@ Earlier tests also covered a completed Nav2 goal, a custom occupancy map, SLAM m
 | `m3pro_bringup` | Nav2, AMCL, SLAM, RViz configuration, and occupancy map |
 | `m3pro_moveit` | Arm group, named poses, kinematics, OMPL, and MoveIt RViz profile |
 
-- [Robot specifications and adaptation from Humble to Jazzy](docs/migracion-jazzy.md)
-- [Usage and integration into another workspace](docs/uso.md)
+- [Architecture diagrams and launch profiles](docs/architecture/README.md)
+- [Robot components, simulation physics, and controllers](docs/rosmaster-m3-pro/robot.md)
+- [ROS 2 topics, services, and actions](docs/rosmaster-m3-pro/interfaces.md)
+- [Adaptation from Humble to Jazzy](docs/rosmaster-m3-pro/migracion-jazzy.md)
+- [Usage and integration into another workspace](docs/rosmaster-m3-pro/uso.md)
 - [Resources for the M3 Pro and this simulation](resources.md)
-- [Sources, downloads, and licenses](docs/fuentes.md)
-- [Verification and known limitations](docs/verificacion.md)
+- [Sources, downloads, and licenses](docs/rosmaster-m3-pro/fuentes.md)
+- [Verification and known limitations](docs/rosmaster-m3-pro/verificacion.md)
+- [Install and use Draw.io in Codex](docs/skill_drawio/installation.md)

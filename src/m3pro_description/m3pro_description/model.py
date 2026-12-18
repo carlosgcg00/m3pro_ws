@@ -26,6 +26,24 @@ WHEELS = {
     "back_left": ("lwheel2", "1 1 0"),
     "back_right": ("rwheel2", "1 -1 0"),
 }
+VISUAL_COLORS = {
+    "base_link": ("graphite_chassis", "0.19 0.21 0.23 1"),
+    "arm_base_Link": ("machined_aluminium", "0.54 0.56 0.58 1"),
+    "arm1": ("machined_aluminium", "0.54 0.56 0.58 1"),
+    "arm2": ("brushed_aluminium", "0.67 0.69 0.71 1"),
+    "arm3": ("brushed_aluminium", "0.67 0.69 0.71 1"),
+    "arm4": ("brushed_aluminium", "0.67 0.69 0.71 1"),
+    "arm5": ("servo_housing", "0.13 0.14 0.15 1"),
+    "Gripping": ("gripper_body", "0.10 0.11 0.12 1"),
+    "llink1": ("gripper_linkage", "0.14 0.15 0.16 1"),
+    "llink2": ("gripper_fingers", "0.18 0.19 0.20 1"),
+    "llink3": ("gripper_linkage", "0.14 0.15 0.16 1"),
+    "rlink1": ("gripper_linkage", "0.14 0.15 0.16 1"),
+    "rlink2": ("gripper_fingers", "0.18 0.19 0.20 1"),
+    "rlink3": ("gripper_linkage", "0.14 0.15 0.16 1"),
+    "DCW2": ("depth_camera_housing", "0.075 0.085 0.095 1"),
+    **{wheel: ("wheel_rubber", "0.085 0.09 0.10 1") for wheel, _ in WHEELS.values()},
+}
 GZ_NAMESPACE = "http://gazebosim.org/schemas"
 CAMERA_LINK = "DCW2"
 # The lens faces +X on the camera housing. Place the origin in front of the mesh.
@@ -36,10 +54,26 @@ CAMERA_OPTICAL_FRAME = "m3pro_camera_optical_frame"
 def robot_model():
     share = get_package_share_path("m3pro_description")
     robot = ET.parse(share / "urdf" / "M3Pro.urdf").getroot()
+    # Retain the CAD frame and inertia while omitting the extra front camera housing.
+    front_camera = robot.find("link[@name='Camera']")
+    for geometry in front_camera.findall("visual") + front_camera.findall("collision"):
+        front_camera.remove(geometry)
     for link in robot.findall("link"):
         for element in link.findall("visual") + link.findall("collision"):
             if element.find("geometry/*") is None:
                 link.remove(element)
+        color = VISUAL_COLORS.get(link.attrib["name"])
+        if color is not None:
+            name, rgba = color
+            for visual in link.findall("visual"):
+                material = visual.find("material")
+                if material is None:
+                    material = ET.SubElement(visual, "material")
+                material.set("name", name)
+                color_element = material.find("color")
+                if color_element is None:
+                    color_element = ET.SubElement(material, "color")
+                color_element.set("rgba", rgba)
     for mesh in robot.findall(".//mesh"):
         mesh.set("filename", f"package://m3pro_description/meshes/{Path(mesh.attrib['filename']).name}")
     for wheel, _ in WHEELS.values():
