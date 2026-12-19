@@ -36,12 +36,19 @@ def generate_launch_description():
             description="Path to the Gazebo world SDF.",
         ),
         DeclareLaunchArgument("world_name", default_value="demo_room", description="World name declared in the SDF."),
+        DeclareLaunchArgument("x_pose", default_value="0.0", description="Spawn X in Gazebo (m)."),
+        DeclareLaunchArgument("y_pose", default_value="0.0", description="Spawn Y in Gazebo (m)."),
+        DeclareLaunchArgument("z_pose", default_value="0.01", description="Spawn Z in Gazebo (m)."),
+        DeclareLaunchArgument("yaw", default_value="0.0", description="Spawn yaw in Gazebo (rad)."),
     ]
     processes = [
         SetEnvironmentVariable("M3PRO_INSTALL_PREFIX", get_package_prefix("m3pro_description")),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(gazebo / "launch" / "simulation.launch.py")),
-            launch_arguments={key: LaunchConfiguration(key) for key in ("gui", "world", "world_name")}.items(),
+            launch_arguments={
+                key: LaunchConfiguration(key)
+                for key in ("gui", "world", "world_name", "x_pose", "y_pose", "z_pose", "yaw")
+            }.items(),
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(nav2 / "launch" / "bringup_launch.py")),

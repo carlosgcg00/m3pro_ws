@@ -1,0 +1,11 @@
+<launch>
+  <arg name="gui" default="true" description="Show Gazebo."/>
+  <arg name="rviz" default="true" description="Start RViz."/>
+  <arg name="slam" default="false" description="Build a new map with SLAM Toolbox."/>
+
+  <include file="$(find-pkg-share m3pro_bringup)/launch/bringup.launch.py">
+    <arg name="gui" value="$(var gui)"/>
+    <arg name="rviz" value="$(var rviz)"/>
+    <arg name="slam" value="$(var slam)"/>
+  </include>
+</launch>

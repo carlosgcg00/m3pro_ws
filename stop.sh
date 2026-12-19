@@ -25,6 +25,10 @@ class Process:
 
 LAUNCH_FILES = {
     ("m3pro_bringup", "bringup.launch.py"),
+    ("m3pro_bringup", "demo_room.launch.xml"),
+    ("m3pro_bringup", "depot.launch.py"),
+    ("m3pro_bringup", "warehouse.launch.xml"),
+    ("m3pro_bringup", "house.launch.py"),
     ("m3pro_gazebo", "simulation.launch.py"),
     ("m3pro_moveit", "arm.launch.py"),
 }

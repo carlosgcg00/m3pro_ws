@@ -65,6 +65,8 @@ ros2 run nav2_map_server map_saver_cli -f "$PWD/my_map"
 
 ### Use a different map or world
 
+The [world launchers](../../README.md#launch-a-world) set up the demo room, Depot, Warehouse, and House. The generic launch accepts `x_pose`, `y_pose`, `z_pose` in metres and `yaw` in radians for the Gazebo spawn. With a saved map, set the localization pose separately in AMCL or RViz when changing the Gazebo spawn.
+
 For a different map of the same Gazebo world, restart the launch with the absolute path to the occupancy YAML. Keep the image referenced by `image:` available at the path specified in that YAML.
 
 ```bash

@@ -21,6 +21,10 @@ def start(context):
     sdf = simulation_model(robot, gazebo / "config" / "controllers.yaml")
     world = LaunchConfiguration("world").perform(context)
     world_name = LaunchConfiguration("world_name").perform(context)
+    x_pose = LaunchConfiguration("x_pose").perform(context)
+    y_pose = LaunchConfiguration("y_pose").perform(context)
+    z_pose = LaunchConfiguration("z_pose").perform(context)
+    yaw = LaunchConfiguration("yaw").perform(context)
     gui = LaunchConfiguration("gui").perform(context).lower() == "true"
     gui_mode = "" if gui else "-s --headless-rendering "
     gz_args = f"-r {gui_mode}{quote(world)}"
@@ -36,7 +40,10 @@ def start(context):
         ),
         Node(
             package="ros_gz_sim", executable="create", output="screen",
-            arguments=["-world", world_name, "-string", sdf, "-name", "m3pro", "-z", "0.01"],
+            arguments=[
+                "-world", world_name, "-string", sdf, "-name", "m3pro",
+                "-x", x_pose, "-y", y_pose, "-z", z_pose, "-Y", yaw,
+            ],
         ),
         Node(
             package="ros_gz_bridge", executable="parameter_bridge",
@@ -59,6 +66,10 @@ def generate_launch_description():
         DeclareLaunchArgument("gui", default_value="true", description="Show the Gazebo window."),
         DeclareLaunchArgument("world", default_value=str(default_world), description="Path to the world SDF."),
         DeclareLaunchArgument("world_name", default_value="demo_room", description="World name declared in the SDF."),
+        DeclareLaunchArgument("x_pose", default_value="0.0", description="Spawn X in Gazebo (m)."),
+        DeclareLaunchArgument("y_pose", default_value="0.0", description="Spawn Y in Gazebo (m)."),
+        DeclareLaunchArgument("z_pose", default_value="0.01", description="Spawn Z in Gazebo (m)."),
+        DeclareLaunchArgument("yaw", default_value="0.0", description="Spawn yaw in Gazebo (rad)."),
         GroupAction([
             SetEnvironmentVariable("M3PRO_INSTALL_PREFIX", get_package_prefix("m3pro_description")),
             OpaqueFunction(function=start),
