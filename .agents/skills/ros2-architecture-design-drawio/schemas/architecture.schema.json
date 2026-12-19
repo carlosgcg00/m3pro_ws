@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ROS 2 architecture model",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "profiles",
+    "entities",
+    "interfaces",
+    "evidence",
+    "views"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profile"
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interface"
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      },
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "ros_distribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "entry_point": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "category",
+        "profile_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "$ref": "#/$defs/text"
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "namespace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deployment_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "interface": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "profile_ids",
+        "endpoints"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "resolved_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interface_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "topic",
+            "service",
+            "action",
+            "tf",
+            "bus",
+            "network",
+            "signal",
+            "power",
+            "generic"
+          ]
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/endpoint"
+          },
+          "minItems": 1,
+          "uniqueItems": false
+        },
+        "semantics": {
+          "type": "object"
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "role"
+      ],
+      "properties": {
+        "entity_id": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "enum": [
+            "publisher",
+            "subscriber",
+            "client",
+            "server",
+            "parent",
+            "child",
+            "broadcaster",
+            "source",
+            "target",
+            "peer"
+          ]
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_id",
+        "target_id",
+        "kind",
+        "profile_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "target_id": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "contains",
+            "refines",
+            "depends_on",
+            "deployed_on",
+            "implements",
+            "maps_to",
+            "tf_parent_of"
+          ]
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "reference"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/text"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "$ref": "#/$defs/text"
+        },
+        "inference_reason": {
+          "$ref": "#/$defs/text"
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "viewpoint",
+        "levels",
+        "profile_ids",
+        "entity_ids",
+        "interface_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "source-defined",
+            "runtime-observed",
+            "vendor-documented",
+            "proposed",
+            "unverified"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "viewpoint": {
+          "enum": [
+            "CTX",
+            "FUNC",
+            "STRUCT",
+            "PHY",
+            "ELEC",
+            "SW",
+            "PKG",
+            "ROS",
+            "DEP",
+            "TF",
+            "DATA",
+            "SEQ",
+            "STATE",
+            "SAFE",
+            "REQ",
+            "NET",
+            "SIM",
+            "ALG"
+          ]
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3",
+              "L4"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "parent_view_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "interface_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "relation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "layout": {
+          "$ref": "#/$defs/text"
+        },
+        "output_filename": {
+          "$ref": "#/$defs/text"
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Incremental update",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "NODE-001",
+      "name": "acquisition",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "NODE-002",
+      "name": "processor",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "NODE-003",
+      "name": "recorder",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-001",
+      "name": "/measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "NODE-001",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "NODE-002",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "NODE-003",
+          "role": "subscriber"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "ROS-01",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "NODE-001",
+        "NODE-002",
+        "NODE-003"
+      ],
+      "interface_ids": [
+        "IF-001"
+      ],
+      "properties": {
+        "geometry": "manually edited"
+      }
+    }
+  ]
+}

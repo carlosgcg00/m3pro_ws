@@ -1,0 +1,164 @@
+<mxlibrary>[
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"System boundary\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"swimlane;startSize=36;horizontal=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"240\" height=\"104\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 240,
+    "h": 104,
+    "title": "System boundary"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Subsystem boundary\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"swimlane;startSize=32;horizontal=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"240\" height=\"104\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 240,
+    "h": 104,
+    "title": "Subsystem boundary"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"ROS 2 node\" category=\"software_ros2\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "ROS 2 node"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"ROS 2 package\" category=\"software_ros2\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "ROS 2 package"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Process boundary\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"swimlane;startSize=32;dashed=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"240\" height=\"104\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 240,
+    "h": 104,
+    "title": "Process boundary"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Host boundary\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"swimlane;startSize=36;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"240\" height=\"104\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 240,
+    "h": 104,
+    "title": "Host boundary"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Component container\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"swimlane;startSize=32;dashed=1;dashPattern=1 3;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"240\" height=\"104\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 240,
+    "h": 104,
+    "title": "Component container"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Hardware device\" category=\"hardware\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Hardware device"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Sensor\" category=\"sensor\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Sensor"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Actuator\" category=\"actuator\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#9A3412;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Actuator"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Topic\" category=\"communication\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Topic"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Service\" category=\"communication\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Service"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Action\" category=\"communication\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Action"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"TF frame\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "TF frame"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"External actor\" category=\"external\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "External actor"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Evidence note\" category=\"neutral_group\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"shape=note;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Evidence note"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Power supply\" category=\"power\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Power supply"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"shape\" label=\"Safety mechanism\" category=\"safety\"&gt;&lt;mxCell vertex=\"1\" parent=\"1\" style=\"rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontColor=#991B1B;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;\"&gt;&lt;mxGeometry x=\"0\" y=\"0\" width=\"180\" height=\"64\" as=\"geometry\" /&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 180,
+    "h": 64,
+    "title": "Safety mechanism"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Data flow\" connector=\"data_flow\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Data flow"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Control command\" connector=\"control_command\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Control command"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Service action\" connector=\"service_action\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=1.5;startArrow=none;endArrow=open;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=1;dashPattern=3 3;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Service action"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Hardware link\" connector=\"hardware_link\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=none;endArrow=none;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=1;dashPattern=3 3;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Hardware link"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Power supply\" connector=\"power_supply\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Power supply"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Safety signal\" connector=\"safety_signal\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Safety signal"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Dependency\" connector=\"dependency\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#94A3B8;strokeWidth=1.5;startArrow=none;endArrow=open;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=1;dashPattern=1 3;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Dependency"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Tf parent\" connector=\"tf_parent\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Tf parent"
+  },
+  {
+    "xml": "&lt;mxGraphModel grid=\"1\" gridSize=\"8\" page=\"1\" pageScale=\"1\" pageWidth=\"1120\" pageHeight=\"800\" background=\"#FFFFFF\"&gt;&lt;root&gt;&lt;mxCell id=\"0\" /&gt;&lt;mxCell id=\"1\" parent=\"0\" /&gt;&lt;object id=\"connector\" label=\"Composition\" connector=\"composition\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=diamond;endArrow=none;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=8;dashed=0;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"sourcePoint\" x=\"0\" y=\"24\" /&gt;&lt;mxPoint as=\"targetPoint\" x=\"184\" y=\"24\" /&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 184,
+    "h": 48,
+    "title": "Composition"
+  }
+]</mxlibrary>

@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="page" name="Context">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="800" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="{{PROJECT_NAME}}" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="{{VIEW_TITLE}}" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="{{SCOPE}}" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="{{VIEW_ID}}  |  {{LEVEL}}  |  {{PROFILE}} · L0" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="{{REVISION}}  |  {{PARENT_VIEW}}" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="730" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="guide-0" value="{{LAYOUT_GUIDE}} External inputs" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#CBD5E1;fontColor=#64748B;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacing=12;">
+          <mxGeometry x="40" y="160" width="240" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="guide-1" value="{{LAYOUT_GUIDE}} System boundary" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#CBD5E1;fontColor=#64748B;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacing=12;">
+          <mxGeometry x="312" y="160" width="496" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="guide-2" value="{{LAYOUT_GUIDE}} External outcomes" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#CBD5E1;fontColor=#64748B;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacing=12;">
+          <mxGeometry x="840" y="160" width="240" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontStyle=1;fontSize=16;">
+          <mxGeometry x="40" y="634" width="1040" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-guide" value="{{LEGEND_SAMPLES}}" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#CBD5E1;fontColor=#64748B;fontFamily=Arial;fontSize=14;align=left;verticalAlign=top;spacing=12;">
+          <mxGeometry x="40" y="660" width="1040" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

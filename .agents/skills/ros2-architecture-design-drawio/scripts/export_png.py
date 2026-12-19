@@ -5,6 +5,7 @@ import argparse
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,20 @@ def check_single_page(diagram):
         raise ValueError(f"Expected a single-page Draw.io file: {diagram}")
 
 
+def png_dimensions(path):
+    """Check the PNG signature, header dimensions and end marker."""
+    with path.open("rb") as image:
+        header = image.read(33)
+        if len(header) != 33 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+            raise ValueError(f"Invalid PNG header: {path}")
+        width, height = struct.unpack(">II", header[16:24])
+        image.seek(-12, os.SEEK_END)
+        end_marker = b"\x00\x00\x00\x00IEND\xaeB\x60\x82"
+        if not (0 < width < 2**31 and 0 < height < 2**31) or image.read() != end_marker:
+            raise ValueError(f"Invalid PNG dimensions or end marker: {path}")
+    return width, height
+
+
 def export_png(drawio, diagram, wslpath):
     preview = diagram.with_suffix(".png")
     with tempfile.TemporaryDirectory(prefix=".drawio-export-", dir=diagram.parent) as temp:
@@ -47,10 +62,9 @@ def export_png(drawio, diagram, wslpath):
             [drawio, "-x", "-f", "png", "-e", "-b", "10", "-o", *paths],
             check=True,
         )
-        with output.open("rb") as image:
-            if image.read(8) != b"\x89PNG\r\n\x1a\n":
-                raise ValueError(f"Draw.io produced an invalid PNG for {diagram}")
+        dimensions = png_dimensions(output)
         output.replace(preview)
+        return dimensions
 
 
 def main():
@@ -67,12 +81,21 @@ def main():
         if drawio is None:
             raise ValueError("Draw.io Desktop was not found. Set DRAWIO_BIN or use --drawio.")
         wslpath = shutil.which("wslpath") if drawio.lower().endswith(".exe") else None
-        for diagram in diagrams:
-            export_png(drawio, diagram, wslpath)
-    except (OSError, ValueError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, ElementTree.ParseError) as error:
         print(f"Export failed: {error}", file=sys.stderr)
         return 1
-    return 0
+
+    failed = 0
+    for diagram in diagrams:
+        try:
+            width, height = export_png(drawio, diagram, wslpath)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"Export failed for {diagram}: {error}", file=sys.stderr)
+            failed += 1
+        else:
+            print(f"Exported {diagram.with_suffix('.png')} ({width} × {height})")
+    print(f"{len(diagrams) - failed} exported, {failed} pending")
+    return int(bool(failed))
 
 
 if __name__ == "__main__":

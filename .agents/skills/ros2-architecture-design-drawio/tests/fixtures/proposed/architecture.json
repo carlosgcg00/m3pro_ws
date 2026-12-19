@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Sample delivery requirements",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "REQ",
+      "name": "Deliver recorded measurements",
+      "kind": "requirement",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "evidence_ids": [
+        "EV-1"
+      ]
+    },
+    {
+      "id": "FUNC",
+      "name": "Record measurements",
+      "kind": "functional_subsystem",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "interfaces": [],
+  "evidence": [
+    {
+      "id": "EV-1",
+      "kind": "proposed",
+      "reference": "Illustrative recording requirement",
+      "properties": {
+        "assumptions": [
+          "Storage is available"
+        ],
+        "alternatives": [
+          "Stream to a remote service"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "REQ-01",
+      "title": "REQ view",
+      "viewpoint": "REQ",
+      "levels": [
+        "L1"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "REQ",
+        "FUNC"
+      ],
+      "interface_ids": [],
+      "relation_ids": [
+        "REL-1"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "REL-1",
+      "source_id": "FUNC",
+      "target_id": "REQ",
+      "kind": "implements",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    }
+  ]
+}

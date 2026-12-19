@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Distributed processing",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "HOST-1",
+      "name": "Compute A",
+      "kind": "host",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "HOST-2",
+      "name": "Compute B",
+      "kind": "host",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "CON-1",
+      "name": "Processing components",
+      "kind": "component_container",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "parent_id": "HOST-2"
+    },
+    {
+      "id": "NET-1",
+      "name": "Lab network",
+      "kind": "segment",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "NODE-001",
+      "name": "acquisition",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "deployment_refs": [
+        "HOST-1"
+      ]
+    },
+    {
+      "id": "NODE-002",
+      "name": "processor",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "deployment_refs": [
+        "CON-1"
+      ]
+    },
+    {
+      "id": "NODE-003",
+      "name": "recorder",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "deployment_refs": [
+        "CON-1"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-001",
+      "name": "/measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "NODE-001",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "NODE-002",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "NODE-003",
+          "role": "subscriber"
+        }
+      ]
+    },
+    {
+      "id": "IF-NET",
+      "name": "Lab network",
+      "kind": "network",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "HOST-1",
+          "role": "peer"
+        },
+        {
+          "entity_id": "HOST-2",
+          "role": "peer"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "DEP-01",
+      "title": "DEP view",
+      "viewpoint": "DEP",
+      "levels": [
+        "L2"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "HOST-1",
+        "HOST-2",
+        "CON-1",
+        "NODE-001",
+        "NODE-002",
+        "NODE-003"
+      ],
+      "interface_ids": []
+    },
+    {
+      "id": "NET-01",
+      "title": "NET view",
+      "viewpoint": "NET",
+      "levels": [
+        "L2",
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "HOST-1",
+        "HOST-2",
+        "NET-1"
+      ],
+      "interface_ids": [
+        "IF-NET"
+      ]
+    }
+  ]
+}

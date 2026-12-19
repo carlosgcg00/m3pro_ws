@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Navigation and drive control allocation"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "NAV",
+      "name": "Nav2 controller server",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "role": "Produces base velocity reference"
+      }
+    },
+    {
+      "id": "CM",
+      "name": "Controller Manager",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "package": "controller_manager"
+      }
+    },
+    {
+      "id": "CTRL",
+      "name": "Base drive controller",
+      "kind": "controller",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "type": "diff_drive_controller/DiffDriveController"
+      },
+      "parent_id": "CM"
+    },
+    {
+      "id": "HW",
+      "name": "Wheel hardware interface",
+      "kind": "hardware_interface",
+      "category": "hardware",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "command_interfaces": [
+          "left_wheel_joint/velocity",
+          "right_wheel_joint/velocity"
+        ],
+        "state_interfaces": [
+          "left_wheel_joint/position",
+          "right_wheel_joint/position"
+        ]
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "CMD",
+      "name": "/drive_controller/cmd_vel",
+      "kind": "topic",
+      "interface_type": null,
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {
+        "condition": "Illustrative launch remap; exact type and names depend on distribution and config"
+      },
+      "endpoints": [
+        {
+          "entity_id": "NAV",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "CTRL",
+          "role": "subscriber"
+        }
+      ]
+    },
+    {
+      "id": "COMMAND",
+      "name": "wheel velocity command interfaces",
+      "kind": "signal",
+      "interface_type": null,
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {},
+      "endpoints": [
+        {
+          "entity_id": "CTRL",
+          "role": "source"
+        },
+        {
+          "entity_id": "HW",
+          "role": "target"
+        }
+      ]
+    },
+    {
+      "id": "STATE",
+      "name": "wheel position state interfaces",
+      "kind": "signal",
+      "interface_type": null,
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {},
+      "endpoints": [
+        {
+          "entity_id": "HW",
+          "role": "source"
+        },
+        {
+          "entity_id": "CTRL",
+          "role": "target"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "evidence": [],
+  "views": [
+    {
+      "id": "SW-01",
+      "title": "Navigation and drive control allocation",
+      "viewpoint": "SW",
+      "levels": [
+        "L2",
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "NAV",
+        "CM",
+        "CTRL",
+        "HW"
+      ],
+      "interface_ids": [
+        "CMD",
+        "COMMAND",
+        "STATE"
+      ],
+      "relation_ids": []
+    }
+  ]
+}

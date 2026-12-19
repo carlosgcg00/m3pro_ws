@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "micro-ROS over a serial transport"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "MCU",
+      "name": "Measurement MCU",
+      "kind": "device",
+      "category": "hardware",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    },
+    {
+      "id": "CLIENT",
+      "name": "micro-ROS client",
+      "kind": "micro_ros_client",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {},
+      "parent_id": "MCU"
+    },
+    {
+      "id": "HOST",
+      "name": "Linux host",
+      "kind": "host",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    },
+    {
+      "id": "AGENT",
+      "name": "micro-ROS Agent",
+      "kind": "process",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {},
+      "parent_id": "HOST"
+    },
+    {
+      "id": "MON",
+      "name": "Monitor",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {},
+      "parent_id": "HOST"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "SERIAL",
+      "name": "Micro XRCE-DDS session",
+      "kind": "network",
+      "interface_type": null,
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {
+        "transport": "serial"
+      },
+      "endpoints": [
+        {
+          "entity_id": "CLIENT",
+          "role": "peer"
+        },
+        {
+          "entity_id": "AGENT",
+          "role": "peer"
+        }
+      ]
+    },
+    {
+      "id": "MEAS",
+      "name": "/mcu/measurement",
+      "kind": "topic",
+      "interface_type": "std_msgs/msg/Float32",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {
+        "gateway_entity_id": "AGENT"
+      },
+      "endpoints": [
+        {
+          "entity_id": "CLIENT",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "MON",
+          "role": "subscriber"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "evidence": [],
+  "views": [
+    {
+      "id": "NET-01",
+      "title": "micro-ROS over a serial transport",
+      "viewpoint": "NET",
+      "levels": [
+        "L2",
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "MCU",
+        "CLIENT",
+        "HOST",
+        "AGENT",
+        "MON"
+      ],
+      "interface_ids": [
+        "SERIAL",
+        "MEAS"
+      ],
+      "relation_ids": []
+    }
+  ]
+}

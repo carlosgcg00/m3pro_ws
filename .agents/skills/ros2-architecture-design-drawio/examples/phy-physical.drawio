@@ -1,0 +1,73 @@
+<mxfile>
+  <diagram id="page" name="Physical connections">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Illustrative ROS 2 system" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Physical connections" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="An illustrative bench instrument with a sensor and drive connected to a controller." vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="PHY-01  |  L2–L3  |  example  |  proposed" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="controller" label="Bench controller" category="hardware" view_id="PHY-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="464" y="310" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="sensor" label="Position sensor" category="sensor" view_id="PHY-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="56" y="310" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="drive" label="Motor drive" category="actuator" view_id="PHY-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#9A3412;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="872" y="310" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="sensorbus" label="Sensor link" connector="hardware_link">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=none;endArrow=none;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=1;dashPattern=3 3;" source="sensor" target="controller">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="drivebus" label="Drive link" connector="hardware_link">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=none;endArrow=none;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=1;dashPattern=3 3;" source="controller" target="drive">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;">
+          <mxGeometry x="40" y="606" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="legend-v-0" label="Hardware" category="hardware" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="40" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-v-1" label="Sensor" category="sensor" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="248" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-v-2" label="Actuator" category="actuator" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#9A3412;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="456" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-e-0" label="Hardware link" connector="hardware_link" legend="1">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=none;endArrow=none;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=1;dashPattern=3 3;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="60" y="738" />
+              <mxPoint as="targetPoint" x="330" y="738" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

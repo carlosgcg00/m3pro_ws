@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="ROS-02" name="Navigation on a saved map">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1280" pageHeight="733" background="#FFFFFF" defaultLabelBackgroundColor="page">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object id="project" label="ROSMASTER M3 PRO  /  SIMULATION" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="24" width="1200" height="22" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="title" label="Navigation on a saved map" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=26;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="47" width="1200" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scope" label="Map server, AMCL and costmap inputs when slam:=false." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="92" width="1200" height="25" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="meta" label="ROS-02  ·  L3  ·  Saved map · Docker  ·  Source-defined; runtime unobserved" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="123" width="1200" height="23" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="map-file" label="&lt;b&gt;demo_room.yaml + PGM&lt;/b&gt;" category="external" architecture_id="map-file" view_id="ROS-02" evidence_ref="map" entity_kind="map_artifact">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="173" width="210" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="map-server" label="&lt;b&gt;/map_server&lt;/b&gt;&lt;br&gt;Occupancy grid publisher" category="software_ros2" architecture_id="map-server" view_id="ROS-02" evidence_ref="loc" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="370" y="173" width="218" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="amcl" label="&lt;b&gt;/amcl&lt;/b&gt;&lt;br&gt;Localization" category="software_ros2" architecture_id="amcl" view_id="ROS-02" evidence_ref="loc" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="734" y="173" width="200" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="costmaps" label="&lt;b&gt;Nav2 costmaps&lt;/b&gt;&lt;br&gt;Static and obstacle layers" category="neutral_group" architecture_id="costmaps" view_id="ROS-02" evidence_ref="nav" entity_kind="subsystem">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="370" y="379" width="218" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="bridge" label="&lt;b&gt;/ros_gz_bridge&lt;/b&gt;&lt;br&gt;LiDAR messages" category="software_ros2" architecture_id="bridge" view_id="ROS-02" evidence_ref="sim" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="734" y="379" width="200" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-odom" label="&lt;b&gt;odom&lt;/b&gt; relative to &lt;b&gt;map&lt;/b&gt;" category="neutral_group" architecture_id="frame-odom" view_id="ROS-02" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="1072" y="173" width="168" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-read-map" label="Load&amp;nbsp;map" connector="data_flow" architecture_id="read-map" view_id="ROS-02" evidence_ref="loc">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="map-file" target="map-server">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-known" label="/map" connector="data_flow" architecture_id="map-known" view_id="ROS-02" evidence_ref="nav">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="map-server" target="amcl">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-known-costmaps" label="" connector="data_flow" architecture_id="map-known" view_id="ROS-02" evidence_ref="nav">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="map-server" target="costmaps">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-map-known-costmaps" label="/map" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="489" y="301" width="70" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-scan" label="/scan" connector="data_flow" architecture_id="scan" view_id="ROS-02" evidence_ref="bridge">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="bridge" target="costmaps">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-scan-amcl" label="" connector="data_flow" architecture_id="scan" view_id="ROS-02" evidence_ref="bridge">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="bridge" target="amcl">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-scan-amcl" label="/scan" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="844" y="301" width="72" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-amcl" label="" connector="data_flow" architecture_id="map-amcl" view_id="ROS-02" evidence_ref="nav">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="amcl" target="frame-odom">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-map-amcl" label="map → odom via /tf" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="934" y="180" width="138" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="note" label="AMCL matches scan data against the saved occupancy grid. The map argument selects the map YAML." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="492" width="1200" height="36" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-title" label="Legend" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="544" width="1200" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-external-box" label="External actor / input" category="external" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="576" width="186" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-software_ros2-node" label="ROS process / component" category="software_ros2" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="246" y="576" width="193" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-neutral_group-box" label="System / component" category="neutral_group" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="459" y="576" width="172" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-neutral_group-frame" label="TF frame" category="neutral_group" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="651" y="576" width="172" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-data_flow" label="Data&amp;nbsp;flow" connector="data_flow" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="40" y="648" as="sourcePoint" />
+              <mxPoint x="276" y="648" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="parent" label="Refines ROS-01" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="676" width="1200" height="20" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

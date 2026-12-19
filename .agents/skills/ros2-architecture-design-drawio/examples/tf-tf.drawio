@@ -1,0 +1,73 @@
+<mxfile>
+  <diagram id="page" name="Coordinate frames">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Illustrative ROS 2 system" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Coordinate frames" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Selected simulation profile, showing parent-to-child transforms." vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="TF-01  |  L2–L3  |  example  |  proposed" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="world" label="map" category="neutral_group" view_id="TF-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="464" y="174" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="odom" label="odom" category="neutral_group" view_id="TF-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="464" y="294" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="base" label="base_link" category="neutral_group" view_id="TF-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="464" y="414" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="laser" label="laser_frame" category="neutral_group" view_id="TF-01">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="872" y="414" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="localize" label="Localization · dynamic" connector="tf_parent">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="world" target="odom">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="integrate" label="Odometry · dynamic" connector="tf_parent">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="odom" target="base">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="fix" label="Robot model · static" connector="tf_parent">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="base" target="laser">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;">
+          <mxGeometry x="40" y="606" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="legend-v-0" label="Neutral group" category="neutral_group" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="40" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-e-0" label="Tf parent" connector="tf_parent" legend="1">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="60" y="738" />
+              <mxPoint as="targetPoint" x="330" y="738" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,157 +1,213 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="Electron" compressed="false">
-  <diagram id="tf-and-sensors" name="TF and sensor frames">
-    <mxGraphModel adaptiveColors="none" page="1" pageWidth="1280" pageHeight="820" background="#FFFFFF">
+<mxfile>
+  <diagram id="TF-01" name="Base and sensor frame tree">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1280" pageHeight="1130" background="#FFFFFF" defaultLabelBackgroundColor="page">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c2" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;" parent="1" vertex="1">
-          <mxGeometry x="0" y="0" width="1280" height="820" as="geometry" />
-        </mxCell>
-        <mxCell id="c3" value="ROSMASTER M3 PRO  /  ROS 2 JAZZY + GAZEBO HARMONIC" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#315B8D;fontStyle=1;" parent="1" vertex="1">
-          <mxGeometry x="28" y="20" width="1200" height="25" as="geometry" />
-        </mxCell>
-        <mxCell id="c4" value="TF and sensor frames" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=36;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
-          <mxGeometry x="28" y="46" width="1200" height="48" as="geometry" />
-        </mxCell>
-        <mxCell id="c5" value="Selected frames from the generated robot model · Arrows point from parent frame to child frame" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#475C76;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="28" y="96" width="1220" height="35" as="geometry" />
-        </mxCell>
-        <mxCell id="c6" value="Localization and simulated base odometry" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
-          <mxGeometry x="28" y="145" width="1224" height="143" as="geometry" />
-        </mxCell>
-        <mxCell id="c7" value="&lt;b&gt;map&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
-          <mxGeometry x="36" y="69" width="178" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c8" value="&lt;b&gt;odom&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
-          <mxGeometry x="500" y="69" width="178" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c9" value="&lt;b&gt;base_footprint&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c6" vertex="1">
-          <mxGeometry x="998" y="69" width="190" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c10" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c6" source="c7" target="c8" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c11" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c6" source="c8" target="c9" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c12" value="AMCL or SLAM Toolbox" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#172B49;fontStyle=1;" parent="c6" vertex="1">
-          <mxGeometry x="271" y="55" width="218" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="c13" value="MecanumDrive via parameter_bridge" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#172B49;fontStyle=1;" parent="c6" vertex="1">
-          <mxGeometry x="713" y="55" width="283" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="c14" value="Robot links · published by robot_state_publisher" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
-          <mxGeometry x="28" y="314" width="1224" height="356" as="geometry" />
-        </mxCell>
-        <mxCell id="c15" value="&lt;b&gt;base_footprint&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="36" y="68" width="168" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c16" value="&lt;b&gt;base_link&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="298" y="68" width="160" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c17" value="&lt;b&gt;sim_laser&lt;/b&gt;&lt;br&gt;/scan" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="36" y="183" width="168" height="58" as="geometry" />
-        </mxCell>
-        <mxCell id="c18" value="&lt;b&gt;arm1&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="522" y="68" width="100" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c19" value="&lt;b&gt;arm2&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="658" y="68" width="100" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c20" value="&lt;b&gt;arm3&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="794" y="68" width="100" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c21" value="&lt;b&gt;arm4&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="930" y="68" width="100" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c22" value="&lt;b&gt;arm5&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="1066" y="68" width="100" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c23" value="&lt;b&gt;DCW2&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="900" y="183" width="143" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="c24" value="&lt;b&gt;m3pro_camera_optical_frame&lt;/b&gt;&lt;br&gt;Wrist RGB-D optical frame" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=16;spacing=5;" parent="c14" vertex="1">
-          <mxGeometry x="840" y="267" width="262" height="64" as="geometry" />
-        </mxCell>
-        <mxCell id="c25" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c15" target="c16" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c26" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c14" source="c15" target="c17" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c27" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c16" target="c18" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c28" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c18" target="c19" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c29" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c19" target="c20" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c30" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c20" target="c21" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c31" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="c14" source="c21" target="c22" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c32" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c14" source="c21" target="c23" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c33" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="c14" source="c23" target="c24" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c34" value="/joint_states drives the movable-joint transforms on /tf. Fixed joints appear on /tf_static. The repeated base_footprint block continues the odometry chain." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#475C76;fontStyle=0;" parent="c14" vertex="1">
-          <mxGeometry x="295" y="168" width="483" height="125" as="geometry" />
-        </mxCell>
-        <mxCell id="c35" value="The Gazebo-only profile begins at odom. Wheel joints, finger joints and other fixed links are omitted from this view." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#475C76;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="29" y="676" width="1220" height="29" as="geometry" />
-        </mxCell>
-        <mxCell id="c36" value="Legend" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=1;" parent="1" vertex="1">
-          <mxGeometry x="29" y="710" width="140" height="27" as="geometry" />
-        </mxCell>
-        <mxCell id="c37" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E5F0FF;strokeColor=#547FB1;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
-          <mxGeometry x="28" y="744" width="31" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="c38" value="TF frame" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="67" y="742" width="180" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="c39" value="&lt;b&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;rounded=1;arcSize=14;fillColor=#E2F4EC;strokeColor=#4E8C77;strokeWidth=1.5;fontSize=17;spacing=5;" parent="1" vertex="1">
-          <mxGeometry x="222" y="744" width="31" height="24" as="geometry" />
-        </mxCell>
-        <mxCell id="c40" value="Measurement frame" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="261" y="742" width="180" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="c41" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;swimlane;horizontal=1;startSize=46;rounded=0;fillColor=#EAF0F7;swimlaneFillColor=#F9FBFE;strokeColor=#AFBED1;strokeWidth=1.5;align=left;spacingLeft=17;fontSize=17;fontStyle=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
-          <mxGeometry x="416" y="742" width="29" height="27" as="geometry" />
-        </mxCell>
-        <mxCell id="c42" value="Named subsystem or process" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="453" y="742" width="220" height="28" as="geometry" />
-        </mxCell>
-        <mxCell id="c43" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="28" y="781" width="1" height="1" as="geometry" />
-        </mxCell>
-        <mxCell id="c44" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="68" y="781" width="1" height="1" as="geometry" />
-        </mxCell>
-        <mxCell id="c45" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2D5680;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;" parent="1" source="c43" target="c44" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c46" value="Dynamic parent → child" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="78" y="767" width="295" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="c47" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="340" y="781" width="1" height="1" as="geometry" />
-        </mxCell>
-        <mxCell id="c48" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="380" y="781" width="1" height="1" as="geometry" />
-        </mxCell>
-        <mxCell id="c49" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#78469F;fontColor=#172B49;fontSize=15;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" parent="1" source="c47" target="c48" edge="1">
-          <mxGeometry relative="1" y="0" as="geometry" />
-        </mxCell>
-        <mxCell id="c50" value="Static parent → child" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#172B49;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#172B49;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="390" y="767" width="295" height="30" as="geometry" />
-        </mxCell>
+        <object id="project" label="ROSMASTER M3 PRO  /  SIMULATION" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="24" width="1200" height="22" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="title" label="Base and sensor frame tree" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=26;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="47" width="1200" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scope" label="Transforms from odometry to the LiDAR and RGB-D optical frame." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="92" width="1200" height="25" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="meta" label="TF-01  ·  L3  ·  All simulation profiles  ·  Source-defined; runtime unobserved" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="123" width="1200" height="23" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-odom" label="&lt;b&gt;odom&lt;/b&gt;" category="neutral_group" architecture_id="frame-odom" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="170" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-base_footprint" label="&lt;b&gt;base_footprint&lt;/b&gt;" category="neutral_group" architecture_id="frame-base_footprint" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="260" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-sim_laser" label="&lt;b&gt;sim_laser&lt;/b&gt;" category="neutral_group" architecture_id="frame-sim_laser" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="132" y="370" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-base_link" label="&lt;b&gt;base_link&lt;/b&gt;" category="neutral_group" architecture_id="frame-base_link" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="370" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-arm1" label="&lt;b&gt;arm1&lt;/b&gt;" category="neutral_group" architecture_id="frame-arm1" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="456" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-arm2" label="&lt;b&gt;arm2&lt;/b&gt;" category="neutral_group" architecture_id="frame-arm2" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="542" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-arm3" label="&lt;b&gt;arm3&lt;/b&gt;" category="neutral_group" architecture_id="frame-arm3" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="628" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-arm4" label="&lt;b&gt;arm4&lt;/b&gt;" category="neutral_group" architecture_id="frame-arm4" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="510" y="714" width="260" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-DCW2" label="&lt;b&gt;DCW2&lt;/b&gt;" category="neutral_group" architecture_id="frame-DCW2" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="872" y="714" width="280" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-m3pro_camera_optical_frame" label="&lt;b&gt;m3pro_camera_optical_frame&lt;/b&gt;" category="neutral_group" architecture_id="frame-m3pro_camera_optical_frame" view_id="TF-01" evidence_ref="model" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="872" y="808" width="280" height="54" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-base-odom" label="" connector="tf_parent" architecture_id="base-odom" view_id="TF-01" evidence_ref="model">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-odom" target="frame-base_footprint">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-base-odom" label="MecanumDrive via bridge" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="651" y="228" width="215" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-sim_laser" label="" connector="tf_parent" architecture_id="tf-sim_laser" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.22;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-base_footprint" target="frame-sim_laser">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="567" y="338" />
+                <mxPoint x="262" y="338" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-sim_laser" label="Static via /tf_static" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="285" y="309" width="230" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-base_link" label="" connector="tf_parent" architecture_id="tf-base_link" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-base_footprint" target="frame-base_link">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-base_link" label="Static via /tf_static" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="660" y="322" width="168" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-arm1" label="" connector="tf_parent" architecture_id="tf-arm1" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-base_link" target="frame-arm1">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-arm1" label="Dynamic via /tf" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="660" y="425" width="156" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-arm2" label="" connector="tf_parent" architecture_id="tf-arm2" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-arm1" target="frame-arm2">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-arm2" label="Dynamic via /tf" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="660" y="511" width="156" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-arm3" label="" connector="tf_parent" architecture_id="tf-arm3" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-arm2" target="frame-arm3">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-arm3" label="Dynamic via /tf" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="660" y="597" width="156" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-arm4" label="" connector="tf_parent" architecture_id="tf-arm4" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-arm3" target="frame-arm4">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-arm4" label="Dynamic via /tf" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="660" y="683" width="156" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-DCW2" label="" connector="tf_parent" architecture_id="tf-DCW2" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="frame-arm4" target="frame-DCW2">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-DCW2" label="Static" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="773" y="713" width="96" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-tf-m3pro_camera_optical_frame" label="" connector="tf_parent" architecture_id="tf-m3pro_camera_optical_frame" view_id="TF-01" evidence_ref="urdf">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="frame-DCW2" target="frame-m3pro_camera_optical_frame">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-tf-m3pro_camera_optical_frame" label="Static via /tf_static" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="1020" y="774" width="162" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="laser-note" label="&lt;b&gt;LiDAR&lt;/b&gt;&lt;br&gt;/scan uses sim_laser." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="132" y="438" width="260" height="62" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="camera-note" label="&lt;b&gt;Wrist RGB-D&lt;/b&gt;&lt;br&gt;Image and camera info topics use&lt;br&gt;m3pro_camera_optical_frame." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="872" y="593" width="310" height="85" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="note" label="robot_state_publisher owns the model transforms. The saved-map and SLAM views show the optional map → odom parent." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="889" width="1200" height="36" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-title" label="Legend" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="941" width="1200" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-neutral_group-frame" label="TF frame" category="neutral_group" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="973" width="172" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-tf_parent" label="Parent&amp;nbsp;→&amp;nbsp;child" connector="tf_parent" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="40" y="1045" as="sourcePoint" />
+              <mxPoint x="276" y="1045" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="parent" label="Refines CTX-01" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="1073" width="1200" height="20" as="geometry" />
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

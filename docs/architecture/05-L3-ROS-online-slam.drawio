@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="ROS-03" name="Navigation with online mapping">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1280" pageHeight="777" background="#FFFFFF" defaultLabelBackgroundColor="page">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object id="project" label="ROSMASTER M3 PRO  /  SIMULATION" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="24" width="1200" height="22" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="title" label="Navigation with online mapping" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=26;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="47" width="1200" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scope" label="SLAM Toolbox, costmap inputs and map saving when slam:=true." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=15;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="92" width="1200" height="25" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="meta" label="ROS-03  ·  L3  ·  Online SLAM  ·  Source-defined; runtime unobserved" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="123" width="1200" height="23" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="bridge" label="&lt;b&gt;/ros_gz_bridge&lt;/b&gt;&lt;br&gt;LiDAR messages" category="software_ros2" architecture_id="bridge" view_id="ROS-03" evidence_ref="sim" profile_id="online-slam" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="200" width="226" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="slam-toolbox" label="&lt;b&gt;/slam_toolbox&lt;/b&gt;&lt;br&gt;Online synchronous mapping" category="software_ros2" architecture_id="slam-toolbox" view_id="ROS-03" evidence_ref="slam" profile_id="online-slam" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="515" y="200" width="250" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame-odom" label="&lt;b&gt;odom&lt;/b&gt; relative to &lt;b&gt;map&lt;/b&gt;" category="neutral_group" architecture_id="frame-odom" view_id="ROS-03" evidence_ref="model" profile_id="online-slam" entity_kind="tf_frame">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="992" y="200" width="248" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="costmaps" label="&lt;b&gt;Nav2 costmaps&lt;/b&gt;&lt;br&gt;Static and obstacle layers" category="neutral_group" architecture_id="costmaps" view_id="ROS-03" evidence_ref="nav" profile_id="online-slam" entity_kind="subsystem">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="515" y="411" width="250" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="map-saver" label="&lt;b&gt;/map_saver&lt;/b&gt;&lt;br&gt;Save map service" category="software_ros2" architecture_id="map-saver" view_id="ROS-03" evidence_ref="slam" profile_id="online-slam" entity_kind="ros_node">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="992" y="411" width="248" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-scan" label="/scan" connector="data_flow" architecture_id="scan" view_id="ROS-03" evidence_ref="bridge" profile_id="online-slam">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="bridge" target="slam-toolbox">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-slam" label="map&amp;nbsp;→&amp;nbsp;odom&amp;nbsp;via&amp;nbsp;/tf" connector="data_flow" architecture_id="map-slam" view_id="ROS-03" evidence_ref="nav" profile_id="online-slam">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="slam-toolbox" target="frame-odom">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-scan-costmaps" label="" connector="data_flow" architecture_id="scan" view_id="ROS-03" evidence_ref="bridge" profile_id="online-slam">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="bridge" target="costmaps">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="153" y="447" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="label-edge-scan-costmaps" label="/scan" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="192" y="419" width="210" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-live" label="" connector="data_flow" architecture_id="map-live" view_id="ROS-03" evidence_ref="nav" profile_id="online-slam">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.27;exitY=1;exitPerimeter=0;entryX=0.27;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="slam-toolbox" target="costmaps">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="label-edge-map-live" label="/map" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="588" y="339" width="64" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="edge-map-live-saver" label="" connector="data_flow" architecture_id="map-live" view_id="ROS-03" evidence_ref="nav" profile_id="online-slam">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;exitX=0.76;exitY=1;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="slam-toolbox" target="map-saver">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="705" y="364" />
+                <mxPoint x="886" y="364" />
+                <mxPoint x="886" y="447" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="label-edge-map-live-saver" label="/map" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=center;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="742" y="336" width="110" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="note" label="SLAM Toolbox computes localization and the occupancy grid from scan data and odometry TF." diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=13;fontColor=#334155;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="536" width="1200" height="36" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-title" label="Legend" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="588" width="1200" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-software_ros2-node" label="ROS process / component" category="software_ros2" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=12;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="620" width="193" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-neutral_group-frame" label="TF frame" category="neutral_group" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="253" y="620" width="172" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-neutral_group-box" label="System / component" category="neutral_group" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;fontSize=14;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="445" y="620" width="172" height="46" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-data_flow" label="Data&amp;nbsp;flow" connector="data_flow" legend="1">
+          <mxCell style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=segmentEdgeStyle;rounded=0;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;dashed=0;fontSize=12;fontColor=#334155;labelPadding=8;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="40" y="692" as="sourcePoint" />
+              <mxPoint x="276" y="692" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="parent" label="Refines ROS-01" diagram_role="decoration">
+          <mxCell style="text;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#64748B;fontStyle=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="720" width="1200" height="20" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

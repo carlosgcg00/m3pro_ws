@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "One process running two components"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "HOST",
+      "name": "Analysis workstation",
+      "kind": "host",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    },
+    {
+      "id": "PROCESS",
+      "name": "component_container_mt process",
+      "kind": "process",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "executable": "component_container_mt"
+      },
+      "parent_id": "HOST"
+    },
+    {
+      "id": "CONT",
+      "name": "/processing/container",
+      "kind": "component_container",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {},
+      "parent_id": "PROCESS"
+    },
+    {
+      "id": "FILTER",
+      "name": "/processing/filter",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "plugin": "example_pipeline::Filter"
+      },
+      "parent_id": "CONT"
+    },
+    {
+      "id": "REC",
+      "name": "/processing/recorder",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "plugin": "example_pipeline::Recorder"
+      },
+      "parent_id": "CONT"
+    }
+  ],
+  "interfaces": [],
+  "relations": [
+    {
+      "id": "DEP-1",
+      "kind": "deployed_on",
+      "source_id": "FILTER",
+      "target_id": "PROCESS",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "DEP-2",
+      "kind": "deployed_on",
+      "source_id": "REC",
+      "target_id": "PROCESS",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "DEP-01",
+      "title": "One process running two components",
+      "viewpoint": "DEP",
+      "levels": [
+        "L2"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "HOST",
+        "PROCESS",
+        "CONT",
+        "FILTER",
+        "REC"
+      ],
+      "interface_ids": [],
+      "relation_ids": [
+        "DEP-1",
+        "DEP-2"
+      ]
+    }
+  ]
+}

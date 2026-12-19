@@ -1,0 +1,78 @@
+<mxfile>
+  <diagram id="page" name="ROS 2 communication">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="680" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Measurement processing" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="ROS 2 communication" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Proposed measurement distribution in the default profile" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="ROS-01  |  L2–L3  |  default" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="acquisition" label="acquisition · ROS 2 node" category="software_ros2" architecture_id="NODE-001" entity_kind="ros_node" profile_id="default" view_id="ROS-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="56" y="258" width="216" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="processor" label="processor · ROS 2 node" category="software_ros2" architecture_id="NODE-002" entity_kind="ros_node" profile_id="default" view_id="ROS-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="824" y="258" width="216" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="recorder" label="recorder · ROS 2 node" category="software_ros2" architecture_id="NODE-003" entity_kind="ros_node" profile_id="default" view_id="ROS-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="444" y="392" width="216" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="topic" label="/measurements" category="communication" architecture_id="IF-001" profile_id="default" view_id="ROS-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="444" y="258" width="208" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="e0" label="publishes" connector="data_flow" architecture_id="IF-001">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="acquisition" target="topic">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="e1" label="subscribes" connector="data_flow" architecture_id="IF-001">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="topic" target="processor">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="e2" label="subscribes" connector="data_flow" architecture_id="IF-001">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;" source="topic" target="recorder">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontStyle=1;fontSize=16;">
+          <mxGeometry x="40" y="506" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="node-key" label="ROS 2 node" category="software_ros2" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="56" y="544" width="216" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="topic-key" label="Topic" category="communication" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#5B21B6;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="332" y="544" width="208" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="link-key" label="Data flow toward consumer" connector="data_flow" legend="1">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="619" y="578" />
+              <mxPoint as="targetPoint" x="1016" y="578" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

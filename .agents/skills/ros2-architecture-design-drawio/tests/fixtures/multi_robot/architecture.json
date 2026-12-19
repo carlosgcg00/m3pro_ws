@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Two measurement agents",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    },
+    {
+      "id": "bridged",
+      "status": "unverified",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "NODE-A",
+      "name": "sampler",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "namespace": "/a",
+      "properties": {
+        "package": "sampler"
+      }
+    },
+    {
+      "id": "NODE-B",
+      "name": "sampler",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "namespace": "/b",
+      "properties": {
+        "package": "sampler"
+      }
+    },
+    {
+      "id": "MON",
+      "name": "Monitor",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "BRIDGE",
+      "name": "Optional bridge",
+      "kind": "bridge",
+      "category": "communication",
+      "profile_ids": [
+        "bridged"
+      ],
+      "status": "unverified"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-A",
+      "name": "/a/measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "NODE-A",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "MON",
+          "role": "subscriber"
+        }
+      ]
+    },
+    {
+      "id": "IF-B",
+      "name": "/b/measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "NODE-B",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "MON",
+          "role": "subscriber"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "ROS-01",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "NODE-A",
+        "NODE-B",
+        "MON"
+      ],
+      "interface_ids": [
+        "IF-A",
+        "IF-B"
+      ]
+    }
+  ]
+}

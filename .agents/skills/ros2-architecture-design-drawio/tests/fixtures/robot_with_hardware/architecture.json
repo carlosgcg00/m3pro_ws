@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Instrumented actuator",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "CTRL",
+      "name": "Controller",
+      "kind": "controller",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "SENSOR",
+      "name": "Position sensor",
+      "kind": "sensor",
+      "category": "sensor",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ACT",
+      "name": "Actuator",
+      "kind": "actuator",
+      "category": "actuator",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "unverified"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "BUS",
+      "name": "Field bus",
+      "kind": "bus",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "unverified",
+      "endpoints": [
+        {
+          "entity_id": "CTRL",
+          "role": "peer"
+        },
+        {
+          "entity_id": "SENSOR",
+          "role": "peer"
+        },
+        {
+          "entity_id": "ACT",
+          "role": "peer"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "PHY-01",
+      "title": "PHY view",
+      "viewpoint": "PHY",
+      "levels": [
+        "L2",
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "CTRL",
+        "SENSOR",
+        "ACT"
+      ],
+      "interface_ids": [
+        "BUS"
+      ]
+    }
+  ]
+}

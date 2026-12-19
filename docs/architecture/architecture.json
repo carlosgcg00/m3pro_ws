@@ -1,0 +1,3224 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "ROSMASTER M3 Pro simulation",
+    "ros_distribution": "Jazzy",
+    "properties": {
+      "simulator": "Gazebo Harmonic",
+      "architecture": "as-is",
+      "evidence_mode": "source-defined; runtime unobserved",
+      "namespace": "/"
+    }
+  },
+  "profiles": [
+    {
+      "id": "manual",
+      "status": "source-defined",
+      "entry_point": "ros2 launch m3pro_gazebo simulation.launch.py",
+      "arguments": {
+        "gui": true,
+        "world_name": "demo_room"
+      },
+      "properties": {}
+    },
+    {
+      "id": "saved-map",
+      "status": "source-defined",
+      "entry_point": "ros2 launch m3pro_bringup bringup.launch.py",
+      "arguments": {
+        "gui": true,
+        "rviz": true,
+        "slam": false,
+        "world_name": "demo_room",
+        "map": "demo_room.yaml"
+      },
+      "properties": {}
+    },
+    {
+      "id": "online-slam",
+      "status": "source-defined",
+      "entry_point": "ros2 launch m3pro_bringup bringup.launch.py",
+      "arguments": {
+        "gui": true,
+        "rviz": true,
+        "slam": true,
+        "world_name": "demo_room"
+      },
+      "properties": {}
+    },
+    {
+      "id": "docker",
+      "status": "source-defined",
+      "entry_point": "docker run --rm --init -it --name m3pro m3pro:jazzy",
+      "arguments": {
+        "gui": false,
+        "rviz": false,
+        "slam": false,
+        "world_name": "demo_room"
+      },
+      "properties": {
+        "command": "ros2 launch m3pro_bringup bringup.launch.py"
+      }
+    },
+    {
+      "id": "moveit",
+      "status": "source-defined",
+      "entry_point": "ros2 launch m3pro_moveit arm.launch.py",
+      "arguments": {
+        "rviz": true
+      },
+      "properties": {
+        "requires": "Existing M3 Pro simulation"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sim",
+      "kind": "source-defined",
+      "reference": "src/m3pro_gazebo/launch/simulation.launch.py"
+    },
+    {
+      "id": "bringup",
+      "kind": "source-defined",
+      "reference": "src/m3pro_bringup/launch/bringup.launch.py"
+    },
+    {
+      "id": "nav",
+      "kind": "source-defined",
+      "reference": "src/m3pro_bringup/config/nav2.yaml"
+    },
+    {
+      "id": "navlaunch",
+      "kind": "source-defined",
+      "reference": "/opt/ros/jazzy/share/nav2_bringup/launch/navigation_launch.py"
+    },
+    {
+      "id": "loc",
+      "kind": "source-defined",
+      "reference": "/opt/ros/jazzy/share/nav2_bringup/launch/localization_launch.py"
+    },
+    {
+      "id": "slam",
+      "kind": "source-defined",
+      "reference": "/opt/ros/jazzy/share/nav2_bringup/launch/slam_launch.py"
+    },
+    {
+      "id": "syn",
+      "kind": "source-defined",
+      "reference": "/opt/ros/jazzy/share/slam_toolbox/launch/online_sync_launch.py"
+    },
+    {
+      "id": "map",
+      "kind": "source-defined",
+      "reference": "src/m3pro_bringup/maps/demo_room.yaml"
+    },
+    {
+      "id": "model",
+      "kind": "source-defined",
+      "reference": "src/m3pro_description/m3pro_description/model.py"
+    },
+    {
+      "id": "urdf",
+      "kind": "source-defined",
+      "reference": "src/m3pro_description/urdf/M3Pro.urdf"
+    },
+    {
+      "id": "bridge",
+      "kind": "source-defined",
+      "reference": "src/m3pro_gazebo/config/bridge.yaml"
+    },
+    {
+      "id": "controllers",
+      "kind": "source-defined",
+      "reference": "src/m3pro_gazebo/config/controllers.yaml"
+    },
+    {
+      "id": "cli",
+      "kind": "source-defined",
+      "reference": "src/m3pro_gazebo/scripts/manipulate"
+    },
+    {
+      "id": "moveit",
+      "kind": "source-defined",
+      "reference": "src/m3pro_moveit/launch/arm.launch.py"
+    },
+    {
+      "id": "moveconf",
+      "kind": "source-defined",
+      "reference": "src/m3pro_moveit/config/moveit.yaml"
+    },
+    {
+      "id": "srdf",
+      "kind": "source-defined",
+      "reference": "src/m3pro_moveit/config/m3pro.srdf"
+    },
+    {
+      "id": "docker",
+      "kind": "source-defined",
+      "reference": "Dockerfile"
+    },
+    {
+      "id": "prior",
+      "kind": "runtime-observed",
+      "reference": "docs/rosmaster-m3-pro/interfaces.md#recorded-graph-inventory"
+    },
+    {
+      "id": "discovery",
+      "kind": "unverified",
+      "date": "2026-12-19",
+      "reference": "ros2 node list --no-daemon --spin-time 2",
+      "properties": {
+        "result": "No discovered nodes in the current WSL shell",
+        "scope": "Current DDS discovery configuration"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "operator",
+      "name": "Operator",
+      "kind": "actor",
+      "category": "external",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "bringup",
+        "cli"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "simulation",
+      "name": "M3 Pro simulation",
+      "kind": "system",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "model"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "nav-stack",
+      "name": "Nav2 and map stack",
+      "kind": "subsystem",
+      "category": "neutral_group",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup",
+        "nav",
+        "loc",
+        "slam"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "moveit-stack",
+      "name": "MoveIt 2",
+      "kind": "subsystem",
+      "category": "neutral_group",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit",
+        "moveconf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "gazebo",
+      "name": "Gazebo server",
+      "kind": "process",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "model"
+      ],
+      "status": "source-defined",
+      "parent_id": "simulation"
+    },
+    {
+      "id": "bridge",
+      "name": "/ros_gz_bridge",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "bridge",
+        "prior"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "rsp",
+      "name": "/robot_state_publisher",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "model"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "spawner",
+      "name": "Controller spawner",
+      "kind": "executable",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "create",
+      "name": "ros_gz_sim create",
+      "kind": "executable",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "cm",
+      "name": "/controller_manager",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "deployment_refs": [
+        "gazebo"
+      ]
+    },
+    {
+      "id": "drive",
+      "name": "MecanumDrive",
+      "kind": "gazebo_system",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "parent_id": "gazebo"
+    },
+    {
+      "id": "robot",
+      "name": "M3 Pro model",
+      "kind": "simulated_robot",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined",
+      "parent_id": "gazebo"
+    },
+    {
+      "id": "lidar",
+      "name": "navigation_laser",
+      "kind": "simulated_sensor",
+      "category": "sensor",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "parent_id": "robot"
+    },
+    {
+      "id": "rgbd",
+      "name": "wrist_rgbd",
+      "kind": "simulated_sensor",
+      "category": "sensor",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "parent_id": "robot"
+    },
+    {
+      "id": "nav-launch",
+      "name": "bringup.launch.py",
+      "kind": "launch",
+      "category": "neutral_group",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "sim-launch",
+      "name": "simulation.launch.py",
+      "kind": "launch",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "move-launch",
+      "name": "arm.launch.py",
+      "kind": "launch",
+      "category": "neutral_group",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "image",
+      "name": "m3pro:jazzy",
+      "kind": "container_image",
+      "category": "neutral_group",
+      "profile_ids": [
+        "docker"
+      ],
+      "evidence_ids": [
+        "docker"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "nav-rviz",
+      "name": "/rviz2",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "move-rviz",
+      "name": "/moveit_rviz",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit",
+        "moveconf"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "teleop",
+      "name": "Manual velocity publisher",
+      "kind": "external_ros_client",
+      "category": "external",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "condition": "Optional external publisher"
+      }
+    },
+    {
+      "id": "cli",
+      "name": "manipulate",
+      "kind": "executable",
+      "category": "external",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "cli"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "move-group",
+      "name": "/move_group",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit",
+        "moveconf",
+        "srdf",
+        "prior"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "joint-states",
+      "name": "/joint_state_broadcaster",
+      "kind": "controller",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "parent_id": "cm",
+      "deployment_refs": [
+        "gazebo"
+      ]
+    },
+    {
+      "id": "arm-controller",
+      "name": "/arm_controller",
+      "kind": "controller",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "parent_id": "cm",
+      "deployment_refs": [
+        "gazebo"
+      ]
+    },
+    {
+      "id": "gripper-controller",
+      "name": "/gripper_controller",
+      "kind": "controller",
+      "category": "software_ros2",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "parent_id": "cm",
+      "deployment_refs": [
+        "gazebo"
+      ]
+    },
+    {
+      "id": "arm-joints",
+      "name": "Simulated arm joints",
+      "kind": "simulated_actuator",
+      "category": "actuator",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "controllers",
+        "urdf"
+      ],
+      "status": "source-defined",
+      "parent_id": "robot"
+    },
+    {
+      "id": "gripper-joints",
+      "name": "Simulated gripper joints",
+      "kind": "simulated_actuator",
+      "category": "actuator",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "controllers",
+        "model"
+      ],
+      "status": "source-defined",
+      "parent_id": "robot"
+    },
+    {
+      "id": "controller",
+      "name": "/controller_server",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "smoother",
+      "name": "/velocity_smoother",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "monitor",
+      "name": "/collision_monitor",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "bt",
+      "name": "/bt_navigator",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "costmaps",
+      "name": "Nav2 costmaps",
+      "kind": "subsystem",
+      "category": "neutral_group",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "map-file",
+      "name": "demo_room.yaml + PGM",
+      "kind": "map_artifact",
+      "category": "external",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "map",
+        "bringup"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "map-server",
+      "name": "/map_server",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "loc",
+        "nav"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "amcl",
+      "name": "/amcl",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "loc",
+        "nav"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "slam-toolbox",
+      "name": "/slam_toolbox",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "slam",
+        "syn",
+        "nav"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "map-saver",
+      "name": "/map_saver",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "slam",
+        "nav"
+      ],
+      "status": "source-defined",
+      "namespace": "/"
+    },
+    {
+      "id": "frame-map",
+      "name": "map",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "model",
+        "nav"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-odom",
+      "name": "odom",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "nav"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-base_footprint",
+      "name": "base_footprint",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-base_link",
+      "name": "base_link",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-sim_laser",
+      "name": "sim_laser",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-arm1",
+      "name": "arm1",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-arm2",
+      "name": "arm2",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-arm3",
+      "name": "arm3",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-arm4",
+      "name": "arm4",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-DCW2",
+      "name": "DCW2",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    },
+    {
+      "id": "frame-m3pro_camera_optical_frame",
+      "name": "m3pro_camera_optical_frame",
+      "kind": "tf_frame",
+      "category": "neutral_group",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "urdf"
+      ],
+      "status": "source-defined"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vel-nav",
+      "name": "/cmd_vel_nav",
+      "interface_type": "geometry_msgs/msg/Twist",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "controller",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "smoother",
+          "role": "subscriber"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/cmd_vel_nav"
+    },
+    {
+      "id": "vel-smoothed",
+      "name": "/cmd_vel_smoothed",
+      "interface_type": "geometry_msgs/msg/Twist",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "smoother",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "monitor",
+          "role": "subscriber"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/cmd_vel_smoothed"
+    },
+    {
+      "id": "vel",
+      "name": "/cmd_vel",
+      "interface_type": "geometry_msgs/msg/Twist",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "teleop",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "monitor",
+          "role": "publisher",
+          "profile_ids": [
+            "saved-map",
+            "online-slam",
+            "docker"
+          ]
+        },
+        {
+          "entity_id": "bridge",
+          "role": "subscriber"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "nav",
+        "navlaunch"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "condition": "Select the command source for the intended mode. The bridge does not arbitrate manual and Nav2 publishers."
+      },
+      "resolved_name": "/cmd_vel"
+    },
+    {
+      "id": "gz-vel",
+      "name": "/model/m3pro/cmd_vel",
+      "interface_type": "gz.msgs.Twist",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "source"
+        },
+        {
+          "entity_id": "drive",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {}
+    },
+    {
+      "id": "gz-odom",
+      "name": "/model/m3pro/odometry",
+      "interface_type": "gz.msgs.Odometry",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "drive",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {}
+    },
+    {
+      "id": "gz-tf",
+      "name": "/model/m3pro/tf",
+      "interface_type": "gz.msgs.Pose_V",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "drive",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {}
+    },
+    {
+      "id": "gz-scan",
+      "name": "/m3pro/scan",
+      "interface_type": "gz.msgs.LaserScan",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "lidar",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {}
+    },
+    {
+      "id": "odom",
+      "name": "/odom",
+      "interface_type": "nav_msgs/msg/Odometry",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "bt",
+          "role": "subscriber",
+          "profile_ids": [
+            "saved-map",
+            "online-slam",
+            "docker"
+          ]
+        },
+        {
+          "entity_id": "smoother",
+          "role": "subscriber",
+          "profile_ids": [
+            "saved-map",
+            "online-slam",
+            "docker"
+          ]
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "nav"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "frame_id": "odom",
+        "child_frame_id": "base_footprint"
+      },
+      "resolved_name": "/odom"
+    },
+    {
+      "id": "scan",
+      "name": "/scan",
+      "interface_type": "sensor_msgs/msg/LaserScan",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "costmaps",
+          "role": "subscriber",
+          "profile_ids": [
+            "saved-map",
+            "online-slam",
+            "docker"
+          ]
+        },
+        {
+          "entity_id": "monitor",
+          "role": "subscriber",
+          "profile_ids": [
+            "saved-map",
+            "online-slam",
+            "docker"
+          ]
+        },
+        {
+          "entity_id": "amcl",
+          "role": "subscriber",
+          "profile_ids": [
+            "saved-map",
+            "docker"
+          ]
+        },
+        {
+          "entity_id": "slam-toolbox",
+          "role": "subscriber",
+          "profile_ids": [
+            "online-slam"
+          ]
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model",
+        "nav"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "frame_id": "sim_laser"
+      },
+      "resolved_name": "/scan"
+    },
+    {
+      "id": "clock",
+      "name": "/clock",
+      "interface_type": "rosgraph_msgs/msg/Clock",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "cm",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "move-group",
+          "role": "subscriber",
+          "profile_ids": [
+            "moveit"
+          ]
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "sim",
+        "controllers",
+        "moveit"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/clock"
+    },
+    {
+      "id": "gz-rgb",
+      "name": "/m3pro/camera/image",
+      "interface_type": "gz.msgs.Image",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "rgbd",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true
+      }
+    },
+    {
+      "id": "rgb",
+      "name": "/camera/color/image_raw",
+      "interface_type": "sensor_msgs/msg/Image",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true,
+        "frame_id": "m3pro_camera_optical_frame"
+      },
+      "resolved_name": "/camera/color/image_raw"
+    },
+    {
+      "id": "gz-depth",
+      "name": "/m3pro/camera/depth_image",
+      "interface_type": "gz.msgs.Image",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "rgbd",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true
+      }
+    },
+    {
+      "id": "depth",
+      "name": "/camera/depth/image_raw",
+      "interface_type": "sensor_msgs/msg/Image",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true,
+        "frame_id": "m3pro_camera_optical_frame"
+      },
+      "resolved_name": "/camera/depth/image_raw"
+    },
+    {
+      "id": "gz-info",
+      "name": "/m3pro/camera/camera_info",
+      "interface_type": "gz.msgs.CameraInfo",
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "rgbd",
+          "role": "source"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true
+      }
+    },
+    {
+      "id": "info",
+      "name": "/camera/color/camera_info",
+      "interface_type": "sensor_msgs/msg/CameraInfo",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "bridge",
+          "role": "publisher"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "bridge",
+        "model"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "lazy": true,
+        "frame_id": "m3pro_camera_optical_frame"
+      },
+      "resolved_name": "/camera/color/camera_info"
+    },
+    {
+      "id": "map-known",
+      "name": "/map",
+      "interface_type": "nav_msgs/msg/OccupancyGrid",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "map-server",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "amcl",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "costmaps",
+          "role": "subscriber"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "loc",
+        "map"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "qos_config": {
+          "costmaps.map_subscribe_transient_local": true
+        }
+      },
+      "resolved_name": "/map"
+    },
+    {
+      "id": "map-live",
+      "name": "/map",
+      "interface_type": "nav_msgs/msg/OccupancyGrid",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "slam-toolbox",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "costmaps",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "map-saver",
+          "role": "subscriber"
+        }
+      ],
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "nav",
+        "slam"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "qos_config": {
+          "costmaps.map_subscribe_transient_local": true,
+          "map_saver.map_subscribe_transient_local": true
+        },
+        "condition": "Map saver subscribes during a save operation."
+      },
+      "resolved_name": "/map"
+    },
+    {
+      "id": "read-map",
+      "name": "Read occupancy map",
+      "interface_type": null,
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "map-file",
+          "role": "source"
+        },
+        {
+          "entity_id": "map-server",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "loc",
+        "bringup",
+        "map"
+      ],
+      "status": "source-defined",
+      "semantics": {}
+    },
+    {
+      "id": "goal",
+      "name": "/navigate_to_pose",
+      "interface_type": "nav2_msgs/action/NavigateToPose",
+      "kind": "action",
+      "endpoints": [
+        {
+          "entity_id": "nav-rviz",
+          "role": "client"
+        },
+        {
+          "entity_id": "bt",
+          "role": "server"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "bringup",
+        "navlaunch",
+        "prior"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/navigate_to_pose"
+    },
+    {
+      "id": "move",
+      "name": "/move_action",
+      "interface_type": "moveit_msgs/action/MoveGroup",
+      "kind": "action",
+      "endpoints": [
+        {
+          "entity_id": "move-rviz",
+          "role": "client"
+        },
+        {
+          "entity_id": "move-group",
+          "role": "server"
+        }
+      ],
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit",
+        "moveconf",
+        "prior"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/move_action"
+    },
+    {
+      "id": "arm-action",
+      "name": "/arm_controller/follow_joint_trajectory",
+      "interface_type": "control_msgs/action/FollowJointTrajectory",
+      "kind": "action",
+      "endpoints": [
+        {
+          "entity_id": "cli",
+          "role": "client"
+        },
+        {
+          "entity_id": "move-group",
+          "role": "client",
+          "profile_ids": [
+            "moveit"
+          ]
+        },
+        {
+          "entity_id": "arm-controller",
+          "role": "server"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "cli",
+        "moveconf",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/arm_controller/follow_joint_trajectory"
+    },
+    {
+      "id": "gripper-action",
+      "name": "/gripper_controller/follow_joint_trajectory",
+      "interface_type": "control_msgs/action/FollowJointTrajectory",
+      "kind": "action",
+      "endpoints": [
+        {
+          "entity_id": "cli",
+          "role": "client"
+        },
+        {
+          "entity_id": "gripper-controller",
+          "role": "server"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "cli",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/gripper_controller/follow_joint_trajectory"
+    },
+    {
+      "id": "joint-topic",
+      "name": "/joint_states",
+      "interface_type": "sensor_msgs/msg/JointState",
+      "kind": "topic",
+      "endpoints": [
+        {
+          "entity_id": "joint-states",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "move-group",
+          "role": "subscriber",
+          "profile_ids": [
+            "moveit"
+          ]
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "controllers",
+        "moveconf",
+        "prior"
+      ],
+      "status": "source-defined",
+      "semantics": {},
+      "resolved_name": "/joint_states"
+    },
+    {
+      "id": "arm-position",
+      "name": "Position command interfaces",
+      "interface_type": null,
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "arm-controller",
+          "role": "source"
+        },
+        {
+          "entity_id": "arm-joints",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "state_interfaces": [
+          "position",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "id": "gripper-position",
+      "name": "Position command interfaces",
+      "interface_type": null,
+      "kind": "signal",
+      "endpoints": [
+        {
+          "entity_id": "gripper-controller",
+          "role": "source"
+        },
+        {
+          "entity_id": "gripper-joints",
+          "role": "target"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "state_interfaces": [
+          "position",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "id": "map-amcl",
+      "name": "map → odom",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-map",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-odom",
+          "role": "child"
+        },
+        {
+          "entity_id": "amcl",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "loc"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "map-slam",
+      "name": "map → odom",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-map",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-odom",
+          "role": "child"
+        },
+        {
+          "entity_id": "slam-toolbox",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "nav",
+        "slam"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "base-odom",
+      "name": "odom → base_footprint",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-odom",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-base_footprint",
+          "role": "child"
+        },
+        {
+          "entity_id": "bridge",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf",
+        "origin": "Gazebo MecanumDrive"
+      }
+    },
+    {
+      "id": "tf-sim_laser",
+      "name": "base_footprint → sim_laser",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-base_footprint",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-sim_laser",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": true,
+        "topic": "/tf_static"
+      }
+    },
+    {
+      "id": "tf-base_link",
+      "name": "base_footprint → base_link",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-base_footprint",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-base_link",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": true,
+        "topic": "/tf_static"
+      }
+    },
+    {
+      "id": "tf-arm1",
+      "name": "base_link → arm1",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-base_link",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-arm1",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "tf-arm2",
+      "name": "arm1 → arm2",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-arm1",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-arm2",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "tf-arm3",
+      "name": "arm2 → arm3",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-arm2",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-arm3",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "tf-arm4",
+      "name": "arm3 → arm4",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-arm3",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-arm4",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": false,
+        "topic": "/tf"
+      }
+    },
+    {
+      "id": "tf-DCW2",
+      "name": "arm4 → DCW2",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-arm4",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-DCW2",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": true,
+        "topic": "/tf_static"
+      }
+    },
+    {
+      "id": "tf-m3pro_camera_optical_frame",
+      "name": "DCW2 → m3pro_camera_optical_frame",
+      "interface_type": "geometry_msgs/msg/TransformStamped",
+      "kind": "tf",
+      "endpoints": [
+        {
+          "entity_id": "frame-DCW2",
+          "role": "parent"
+        },
+        {
+          "entity_id": "frame-m3pro_camera_optical_frame",
+          "role": "child"
+        },
+        {
+          "entity_id": "rsp",
+          "role": "broadcaster"
+        }
+      ],
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "semantics": {
+        "static": true,
+        "topic": "/tf_static"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "map-amcl-parent",
+      "source_id": "frame-map",
+      "target_id": "frame-odom",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav",
+        "loc"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "map-amcl",
+        "static": false
+      }
+    },
+    {
+      "id": "map-slam-parent",
+      "source_id": "frame-map",
+      "target_id": "frame-odom",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "nav",
+        "slam"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "map-slam",
+        "static": false
+      }
+    },
+    {
+      "id": "base-odom-parent",
+      "source_id": "frame-odom",
+      "target_id": "frame-base_footprint",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "base-odom",
+        "static": false
+      }
+    },
+    {
+      "id": "tf-sim_laser-parent",
+      "source_id": "frame-base_footprint",
+      "target_id": "frame-sim_laser",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-sim_laser",
+        "static": true
+      }
+    },
+    {
+      "id": "tf-base_link-parent",
+      "source_id": "frame-base_footprint",
+      "target_id": "frame-base_link",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-base_link",
+        "static": true
+      }
+    },
+    {
+      "id": "tf-arm1-parent",
+      "source_id": "frame-base_link",
+      "target_id": "frame-arm1",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-arm1",
+        "static": false
+      }
+    },
+    {
+      "id": "tf-arm2-parent",
+      "source_id": "frame-arm1",
+      "target_id": "frame-arm2",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-arm2",
+        "static": false
+      }
+    },
+    {
+      "id": "tf-arm3-parent",
+      "source_id": "frame-arm2",
+      "target_id": "frame-arm3",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-arm3",
+        "static": false
+      }
+    },
+    {
+      "id": "tf-arm4-parent",
+      "source_id": "frame-arm3",
+      "target_id": "frame-arm4",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-arm4",
+        "static": false
+      }
+    },
+    {
+      "id": "tf-DCW2-parent",
+      "source_id": "frame-arm4",
+      "target_id": "frame-DCW2",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-DCW2",
+        "static": true
+      }
+    },
+    {
+      "id": "tf-m3pro_camera_optical_frame-parent",
+      "source_id": "frame-DCW2",
+      "target_id": "frame-m3pro_camera_optical_frame",
+      "kind": "tf_parent_of",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "urdf",
+        "model",
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {
+        "interface_id": "tf-m3pro_camera_optical_frame",
+        "static": true
+      }
+    },
+    {
+      "id": "includes-sim",
+      "source_id": "nav-launch",
+      "target_id": "sim-launch",
+      "kind": "depends_on",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-nav",
+      "source_id": "nav-launch",
+      "target_id": "nav-stack",
+      "kind": "contains",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-rviz",
+      "source_id": "nav-launch",
+      "target_id": "nav-rviz",
+      "kind": "contains",
+      "profile_ids": [
+        "saved-map",
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "docker-entry",
+      "source_id": "image",
+      "target_id": "nav-launch",
+      "kind": "contains",
+      "profile_ids": [
+        "docker"
+      ],
+      "evidence_ids": [
+        "docker"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "move-existing",
+      "source_id": "move-launch",
+      "target_id": "simulation",
+      "kind": "depends_on",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-move",
+      "source_id": "move-launch",
+      "target_id": "move-group",
+      "kind": "contains",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-moverviz",
+      "source_id": "move-launch",
+      "target_id": "move-rviz",
+      "kind": "contains",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-gazebo",
+      "source_id": "sim-launch",
+      "target_id": "gazebo",
+      "kind": "contains",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-bridge",
+      "source_id": "sim-launch",
+      "target_id": "bridge",
+      "kind": "contains",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-rsp",
+      "source_id": "sim-launch",
+      "target_id": "rsp",
+      "kind": "contains",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-create",
+      "source_id": "sim-launch",
+      "target_id": "create",
+      "kind": "contains",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "starts-spawner",
+      "source_id": "sim-launch",
+      "target_id": "spawner",
+      "kind": "contains",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "hosts-manager",
+      "source_id": "cm",
+      "target_id": "gazebo",
+      "kind": "deployed_on",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "model",
+        "sim",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "loads-manager",
+      "source_id": "spawner",
+      "target_id": "cm",
+      "kind": "depends_on",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "spawns-robot",
+      "source_id": "create",
+      "target_id": "gazebo",
+      "kind": "depends_on",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "operator-sim",
+      "source_id": "operator",
+      "target_id": "simulation",
+      "kind": "depends_on",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "evidence_ids": [
+        "sim",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "operator-nav",
+      "source_id": "operator",
+      "target_id": "nav-stack",
+      "kind": "depends_on",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "operator-arm",
+      "source_id": "operator",
+      "target_id": "moveit-stack",
+      "kind": "depends_on",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "nav-sim",
+      "source_id": "nav-stack",
+      "target_id": "simulation",
+      "kind": "depends_on",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "evidence_ids": [
+        "bringup",
+        "nav",
+        "bridge"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "arm-sim",
+      "source_id": "moveit-stack",
+      "target_id": "simulation",
+      "kind": "depends_on",
+      "profile_ids": [
+        "moveit"
+      ],
+      "evidence_ids": [
+        "moveit",
+        "moveconf",
+        "controllers"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "uses-odom-amcl",
+      "source_id": "amcl",
+      "target_id": "frame-odom",
+      "kind": "depends_on",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "evidence_ids": [
+        "nav"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    },
+    {
+      "id": "uses-odom-slam-toolbox",
+      "source_id": "slam-toolbox",
+      "target_id": "frame-odom",
+      "kind": "depends_on",
+      "profile_ids": [
+        "online-slam"
+      ],
+      "evidence_ids": [
+        "nav"
+      ],
+      "status": "source-defined",
+      "properties": {}
+    }
+  ],
+  "views": [
+    {
+      "id": "CTX-01",
+      "title": "Simulation system context",
+      "viewpoint": "CTX",
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "scope": "Operator entry points and the optional navigation and planning stacks.",
+      "question": "Which responsibilities belong to the simulation, Nav2 and MoveIt?",
+      "output_filename": "system-overview.drawio",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "parent_view_id": null,
+      "status": "source-defined",
+      "entity_ids": [
+        "operator",
+        "nav-stack",
+        "simulation",
+        "moveit-stack"
+      ],
+      "interface_ids": [],
+      "relation_ids": [
+        "operator-nav",
+        "operator-sim",
+        "operator-arm",
+        "nav-sim",
+        "arm-sim"
+      ]
+    },
+    {
+      "id": "DEP-01",
+      "title": "Launch and process placement",
+      "viewpoint": "DEP",
+      "levels": [
+        "L2"
+      ],
+      "scope": "Workspace entry points, Gazebo server ownership and the headless image defaults.",
+      "question": "Which entry points start or include each part of the simulator?",
+      "output_filename": "launch-and-deployment.drawio",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "parent_view_id": "CTX-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "image",
+        "nav-launch",
+        "nav-stack",
+        "sim-launch",
+        "nav-rviz",
+        "bridge",
+        "rsp",
+        "gazebo",
+        "cm",
+        "move-launch",
+        "move-group",
+        "move-rviz",
+        "create",
+        "spawner"
+      ],
+      "interface_ids": [],
+      "relation_ids": [
+        "docker-entry",
+        "starts-nav",
+        "includes-sim",
+        "starts-rviz",
+        "starts-gazebo",
+        "starts-bridge",
+        "starts-rsp",
+        "starts-move",
+        "starts-moverviz",
+        "hosts-manager",
+        "loads-manager",
+        "spawns-robot",
+        "move-existing"
+      ]
+    },
+    {
+      "id": "ROS-01",
+      "title": "Base velocity path",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "scope": "Shared Nav2 command path from trajectory control to the simulated Mecanum drive.",
+      "question": "How is a Nav2 velocity command delivered to Gazebo?",
+      "output_filename": "base-navigation.drawio",
+      "profile_ids": [
+        "saved-map",
+        "online-slam",
+        "docker"
+      ],
+      "parent_view_id": "CTX-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "controller",
+        "smoother",
+        "monitor",
+        "bridge",
+        "drive",
+        "lidar",
+        "bt",
+        "costmaps"
+      ],
+      "interface_ids": [
+        "vel-nav",
+        "vel-smoothed",
+        "vel",
+        "gz-vel",
+        "scan",
+        "gz-scan",
+        "odom",
+        "gz-odom",
+        "goal"
+      ],
+      "relation_ids": []
+    },
+    {
+      "id": "ROS-02",
+      "title": "Navigation on a saved map",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "scope": "Map server, AMCL and costmap inputs when slam:=false.",
+      "question": "Who publishes the occupancy grid and owns map → odom?",
+      "output_filename": "04-L3-ROS-saved-map.drawio",
+      "profile_ids": [
+        "saved-map",
+        "docker"
+      ],
+      "parent_view_id": "ROS-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "map-file",
+        "map-server",
+        "amcl",
+        "costmaps",
+        "bridge",
+        "frame-odom",
+        "frame-map"
+      ],
+      "interface_ids": [
+        "read-map",
+        "map-known",
+        "scan",
+        "map-amcl"
+      ],
+      "relation_ids": [
+        "map-amcl-parent",
+        "uses-odom-amcl"
+      ]
+    },
+    {
+      "id": "ROS-03",
+      "title": "Navigation with online mapping",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "scope": "SLAM Toolbox, costmap inputs and map saving when slam:=true.",
+      "question": "Who publishes the live occupancy grid and owns map → odom?",
+      "output_filename": "05-L3-ROS-online-slam.drawio",
+      "profile_ids": [
+        "online-slam"
+      ],
+      "parent_view_id": "ROS-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "bridge",
+        "slam-toolbox",
+        "frame-odom",
+        "costmaps",
+        "map-saver",
+        "frame-map"
+      ],
+      "interface_ids": [
+        "scan",
+        "map-slam",
+        "map-live"
+      ],
+      "relation_ids": [
+        "map-slam-parent",
+        "uses-odom-slam-toolbox"
+      ]
+    },
+    {
+      "id": "ROS-04",
+      "title": "Arm planning and trajectory execution",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "scope": "Direct trajectory commands and optional MoveIt planning against the same controller.",
+      "question": "Which action servers drive the simulated arm and gripper?",
+      "output_filename": "arm-manipulation.drawio",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "parent_view_id": "CTX-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "move-rviz",
+        "move-group",
+        "cli",
+        "gazebo",
+        "arm-controller",
+        "arm-joints",
+        "gripper-controller",
+        "gripper-joints",
+        "joint-states",
+        "rsp",
+        "cm"
+      ],
+      "interface_ids": [
+        "move",
+        "arm-action",
+        "gripper-action",
+        "arm-position",
+        "gripper-position",
+        "joint-topic"
+      ],
+      "relation_ids": []
+    },
+    {
+      "id": "TF-01",
+      "title": "Base and sensor frame tree",
+      "viewpoint": "TF",
+      "levels": [
+        "L3"
+      ],
+      "scope": "Transforms from odometry to the LiDAR and RGB-D optical frame.",
+      "question": "Which parent frames and broadcasters are defined for the two sensors?",
+      "output_filename": "tf-and-sensors.drawio",
+      "profile_ids": [
+        "manual",
+        "saved-map",
+        "online-slam",
+        "docker",
+        "moveit"
+      ],
+      "parent_view_id": "CTX-01",
+      "status": "source-defined",
+      "entity_ids": [
+        "frame-odom",
+        "frame-base_footprint",
+        "frame-sim_laser",
+        "frame-base_link",
+        "frame-arm1",
+        "frame-arm2",
+        "frame-arm3",
+        "frame-arm4",
+        "frame-DCW2",
+        "frame-m3pro_camera_optical_frame",
+        "rsp",
+        "lidar",
+        "rgbd"
+      ],
+      "interface_ids": [
+        "base-odom",
+        "tf-sim_laser",
+        "tf-base_link",
+        "tf-arm1",
+        "tf-arm2",
+        "tf-arm3",
+        "tf-arm4",
+        "tf-DCW2",
+        "tf-m3pro_camera_optical_frame",
+        "scan",
+        "rgb",
+        "depth",
+        "info"
+      ],
+      "relation_ids": [
+        "base-odom-parent",
+        "tf-sim_laser-parent",
+        "tf-base_link-parent",
+        "tf-arm1-parent",
+        "tf-arm2-parent",
+        "tf-arm3-parent",
+        "tf-arm4-parent",
+        "tf-DCW2-parent",
+        "tf-m3pro_camera_optical_frame-parent"
+      ]
+    }
+  ]
+}

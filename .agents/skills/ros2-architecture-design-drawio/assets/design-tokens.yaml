@@ -1,0 +1,145 @@
+{
+  "version": "1.0",
+  "theme": {
+    "name": "robotics-engineering",
+    "background": "#FFFFFF",
+    "font_family": "Arial",
+    "text": "#0F172A",
+    "muted_text": "#64748B"
+  },
+  "spacing": {
+    "grid": 8,
+    "page_margin": 40,
+    "component_gap": 32,
+    "subsystem_gap": 48
+  },
+  "typography": {
+    "title": 26,
+    "subtitle": 15,
+    "group": 16,
+    "node": 14,
+    "metadata": 12,
+    "edge": 12
+  },
+  "geometry": {
+    "node_min_width": 160,
+    "node_min_height": 64,
+    "node_padding": 12,
+    "stroke_width": 1.5,
+    "connector_width": 1.5,
+    "edge_label_padding": 8,
+    "corner_radius": 6
+  },
+  "categories": {
+    "software_ros2": {
+      "fill": "#DBEAFE",
+      "stroke": "#2563EB",
+      "text": "#1E3A8A"
+    },
+    "hardware": {
+      "fill": "#E2E8F0",
+      "stroke": "#475569",
+      "text": "#334155"
+    },
+    "sensor": {
+      "fill": "#D1FAE5",
+      "stroke": "#059669",
+      "text": "#065F46"
+    },
+    "actuator": {
+      "fill": "#FFEDD5",
+      "stroke": "#EA580C",
+      "text": "#9A3412"
+    },
+    "communication": {
+      "fill": "#EDE9FE",
+      "stroke": "#7C3AED",
+      "text": "#5B21B6"
+    },
+    "power": {
+      "fill": "#FEF3C7",
+      "stroke": "#D97706",
+      "text": "#78350F"
+    },
+    "safety": {
+      "fill": "#FEE2E2",
+      "stroke": "#DC2626",
+      "text": "#991B1B"
+    },
+    "external": {
+      "fill": "#F8FAFC",
+      "stroke": "#64748B",
+      "text": "#334155"
+    },
+    "neutral_group": {
+      "fill": "#F8FAFC",
+      "stroke": "#CBD5E1",
+      "text": "#334155"
+    }
+  },
+  "connectors": {
+    "data_flow": {
+      "stroke": "#64748B",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "block"
+    },
+    "control_command": {
+      "stroke": "#2563EB",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "block"
+    },
+    "service_action": {
+      "stroke": "#7C3AED",
+      "pattern": "dashed",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "open"
+    },
+    "hardware_link": {
+      "stroke": "#475569",
+      "pattern": "dashed",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "none"
+    },
+    "power_supply": {
+      "stroke": "#D97706",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "block"
+    },
+    "safety_signal": {
+      "stroke": "#DC2626",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "block"
+    },
+    "dependency": {
+      "stroke": "#94A3B8",
+      "pattern": "dotted",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "open"
+    },
+    "tf_parent": {
+      "stroke": "#64748B",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "none",
+      "end_arrow": "block"
+    },
+    "composition": {
+      "stroke": "#64748B",
+      "pattern": "solid",
+      "width": 1.5,
+      "start_arrow": "diamond",
+      "end_arrow": "none"
+    }
+  }
+}

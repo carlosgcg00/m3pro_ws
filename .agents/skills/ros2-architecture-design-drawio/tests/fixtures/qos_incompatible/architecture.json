@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Requested reliable with offered best effort"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "SCANNER",
+      "name": "scanner",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    },
+    {
+      "id": "MAPPER",
+      "name": "mapper",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "SCAN",
+      "name": "/scan",
+      "kind": "topic",
+      "interface_type": "sensor_msgs/msg/LaserScan",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {
+        "compatibility": "incompatible",
+        "matching_delivery": false
+      },
+      "endpoints": [
+        {
+          "entity_id": "SCANNER",
+          "role": "publisher",
+          "properties": {
+            "qos": {
+              "reliability": "best_effort"
+            }
+          }
+        },
+        {
+          "entity_id": "MAPPER",
+          "role": "subscriber",
+          "properties": {
+            "qos": {
+              "reliability": "reliable"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "evidence": [],
+  "views": [
+    {
+      "id": "ROS-01",
+      "title": "Requested reliable with offered best effort",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "SCANNER",
+        "MAPPER"
+      ],
+      "interface_ids": [
+        "SCAN"
+      ],
+      "relation_ids": []
+    }
+  ]
+}

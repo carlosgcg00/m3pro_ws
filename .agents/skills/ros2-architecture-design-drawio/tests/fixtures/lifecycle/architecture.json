@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Managed sampler startup"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "MANAGER",
+      "name": "Lifecycle manager",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {}
+    },
+    {
+      "id": "SAMPLER",
+      "name": "Sampler",
+      "kind": "lifecycle_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "properties": {
+        "states": [
+          "unconfigured",
+          "inactive",
+          "active"
+        ],
+        "transitions": [
+          {
+            "from": "unconfigured",
+            "on": "configure",
+            "to": "inactive"
+          },
+          {
+            "from": "inactive",
+            "on": "activate",
+            "to": "active"
+          }
+        ],
+        "scope": "Successful startup path"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "CHANGE",
+      "name": "/sampler/change_state",
+      "kind": "service",
+      "interface_type": "lifecycle_msgs/srv/ChangeState",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {},
+      "endpoints": [
+        {
+          "entity_id": "MANAGER",
+          "role": "client"
+        },
+        {
+          "entity_id": "SAMPLER",
+          "role": "server"
+        }
+      ]
+    },
+    {
+      "id": "GET",
+      "name": "/sampler/get_state",
+      "kind": "service",
+      "interface_type": "lifecycle_msgs/srv/GetState",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "semantics": {},
+      "endpoints": [
+        {
+          "entity_id": "MANAGER",
+          "role": "client"
+        },
+        {
+          "entity_id": "SAMPLER",
+          "role": "server"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "evidence": [],
+  "views": [
+    {
+      "id": "STATE-01",
+      "title": "Managed sampler startup",
+      "viewpoint": "STATE",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "MANAGER",
+        "SAMPLER"
+      ],
+      "interface_ids": [
+        "CHANGE",
+        "GET"
+      ],
+      "relation_ids": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<mxfile>
+  <diagram id="page" name="Deployment and composition">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Illustrative ROS 2 system" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Deployment and composition" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Two hosts run separate processes; the acquisition host contains composed nodes." vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="DEP-01  |  L2–L3  |  example  |  proposed" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="hosta" label="Host A · acquisition" category="neutral_group" view_id="DEP-01">
+          <mxCell vertex="1" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="56" y="184" width="460" height="360" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="hostb" label="Host B · analysis" category="neutral_group" view_id="DEP-01">
+          <mxCell vertex="1" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="602" y="184" width="460" height="360" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="container" label="Component container process" category="neutral_group" view_id="DEP-01">
+          <mxCell vertex="1" parent="hosta" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="36" y="68" width="388" height="235" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="driver" label="Driver component" category="software_ros2" view_id="DEP-01">
+          <mxCell vertex="1" parent="container" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="98" y="106" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="analysis" label="Analyzer process" category="neutral_group" view_id="DEP-01">
+          <mxCell vertex="1" parent="hostb" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="36" y="68" width="388" height="235" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="node" label="Analyzer node" category="software_ros2" view_id="DEP-01">
+          <mxCell vertex="1" parent="analysis" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="98" y="106" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;">
+          <mxGeometry x="40" y="606" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="legend-v-0" label="Neutral group" category="neutral_group" legend="1">
+          <mxCell vertex="1" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="40" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-v-1" label="Software ros2" category="software_ros2" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="248" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

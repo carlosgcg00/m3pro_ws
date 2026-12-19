@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Profile-dependent source",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "sim",
+      "status": "proposed",
+      "entry_point": "launch/sim.launch.py"
+    },
+    {
+      "id": "hardware",
+      "status": "proposed",
+      "entry_point": "launch/hardware.launch.py"
+    }
+  ],
+  "entities": [
+    {
+      "id": "SIM",
+      "name": "Simulated source",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "sim"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "HW",
+      "name": "Device source",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "hardware"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "LOG",
+      "name": "Recorder",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "sim",
+        "hardware"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF",
+      "name": "/measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "sim",
+        "hardware"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "SIM",
+          "role": "publisher",
+          "profile_ids": [
+            "sim"
+          ]
+        },
+        {
+          "entity_id": "HW",
+          "role": "publisher",
+          "profile_ids": [
+            "hardware"
+          ]
+        },
+        {
+          "entity_id": "LOG",
+          "role": "subscriber"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "ROS-SIM",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "sim"
+      ],
+      "entity_ids": [
+        "SIM",
+        "LOG"
+      ],
+      "interface_ids": [
+        "IF"
+      ]
+    },
+    {
+      "id": "ROS-HW",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "hardware"
+      ],
+      "entity_ids": [
+        "HW",
+        "LOG"
+      ],
+      "interface_ids": [
+        "IF"
+      ]
+    }
+  ]
+}

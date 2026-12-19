@@ -1,0 +1,50 @@
+<mxfile>
+  <diagram id="page" name="System decomposition">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Illustrative ROS 2 system" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="System decomposition" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="The measurement application owns two processing components." vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="STRUCT-01  |  L1–L2  |  example  |  proposed" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="system" label="Measurement application" category="neutral_group" view_id="STRUCT-01">
+          <mxCell vertex="1" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="260" y="186" width="600" height="350" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="sampling" label="Sampling component" category="software_ros2" view_id="STRUCT-01">
+          <mxCell vertex="1" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="42" y="132" width="215" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="storage" label="Storage component" category="software_ros2" view_id="STRUCT-01">
+          <mxCell vertex="1" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="343" y="132" width="215" height="72" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;">
+          <mxGeometry x="40" y="606" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="legend-v-0" label="Labeled boundary" category="neutral_group" legend="1">
+          <mxCell vertex="1" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;fontStyle=1;spacing=2;swimlaneFillColor=#FFFFFF;">
+            <mxGeometry x="40" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-v-1" label="Software ros2" category="software_ros2" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="248" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

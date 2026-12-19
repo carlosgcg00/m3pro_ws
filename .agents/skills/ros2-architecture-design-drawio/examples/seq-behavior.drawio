@@ -1,0 +1,98 @@
+<mxfile>
+  <diagram id="page" name="Startup sequence">
+    <mxGraphModel grid="1" gridSize="8" page="1" pageScale="1" pageWidth="1120" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="project" value="Illustrative ROS 2 system" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontStyle=1;fontColor=#64748B;">
+          <mxGeometry x="40" y="24" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Startup sequence" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=26;fontStyle=1;">
+          <mxGeometry x="40" y="48" width="1040" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Successful startup scenario, showing order from top to bottom." vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=15;">
+          <mxGeometry x="40" y="90" width="1040" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata" value="SEQ-01  |  L3–L4  |  example  |  proposed" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=12;fontColor=#64748B;">
+          <mxGeometry x="40" y="118" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="manager" label="Lifecycle manager" category="software_ros2" view_id="SEQ-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="160" y="174" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="node" label="Managed sampler" category="software_ros2" view_id="SEQ-01">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="700" y="174" width="192" height="64" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="mgr-line" label="" diagram_role="decoration">
+          <mxCell vertex="1" parent="1" style="rounded=0;fillColor=#CBD5E1;strokeColor=none;">
+            <mxGeometry x="256" y="238" width="1" height="326" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="node-line" label="" diagram_role="decoration">
+          <mxCell vertex="1" parent="1" style="rounded=0;fillColor=#CBD5E1;strokeColor=none;">
+            <mxGeometry x="796" y="238" width="1" height="326" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="config" label="Request configure" connector="control_command">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="256" y="306" />
+              <mxPoint as="targetPoint" x="796" y="306" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ok1" label="Configured" connector="data_flow">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="796" y="366" />
+              <mxPoint as="targetPoint" x="256" y="366" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="activate" label="Request activate" connector="control_command">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="256" y="426" />
+              <mxPoint as="targetPoint" x="796" y="426" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="ok2" label="Active" connector="data_flow">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="796" y="486" />
+              <mxPoint as="targetPoint" x="256" y="486" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <mxCell id="legend-title" value="Legend" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#0F172A;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;">
+          <mxGeometry x="40" y="606" width="1040" height="24" as="geometry" />
+        </mxCell>
+        <object id="legend-v-0" label="Software ros2" category="software_ros2" legend="1">
+          <mxCell vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontFamily=Arial;fontSize=14;strokeWidth=1.5;spacing=12;">
+            <mxGeometry x="40" y="644" width="192" height="56" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legend-e-0" label="Control command" connector="control_command" legend="1">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="60" y="738" />
+              <mxPoint as="targetPoint" x="330" y="738" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object id="legend-e-1" label="Data flow" connector="data_flow" legend="1">
+          <mxCell edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=none;endArrow=block;fontFamily=Arial;fontSize=12;defaultLabelBackgroundColor=page;dashed=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="sourcePoint" x="408" y="738" />
+              <mxPoint as="targetPoint" x="678" y="738" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Measurement distribution at scale",
+    "ros_distribution": null
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "status": "proposed",
+      "entry_point": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "P",
+      "name": "Acquisition",
+      "kind": "functional_subsystem",
+      "category": "neutral_group",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-1",
+      "name": "/subsystem_1/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-2",
+      "name": "/subsystem_2/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-3",
+      "name": "/subsystem_3/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-4",
+      "name": "/subsystem_4/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-5",
+      "name": "/subsystem_5/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-6",
+      "name": "/subsystem_6/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-7",
+      "name": "/subsystem_7/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-8",
+      "name": "/subsystem_8/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-9",
+      "name": "/subsystem_9/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-10",
+      "name": "/subsystem_10/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-11",
+      "name": "/subsystem_11/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-12",
+      "name": "/subsystem_12/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-13",
+      "name": "/subsystem_13/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-14",
+      "name": "/subsystem_14/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-15",
+      "name": "/subsystem_15/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-16",
+      "name": "/subsystem_16/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-17",
+      "name": "/subsystem_17/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-18",
+      "name": "/subsystem_18/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-19",
+      "name": "/subsystem_19/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-20",
+      "name": "/subsystem_20/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-21",
+      "name": "/subsystem_21/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-22",
+      "name": "/subsystem_22/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-23",
+      "name": "/subsystem_23/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "C-24",
+      "name": "/subsystem_24/long_measurement_consumer_name",
+      "kind": "ros_node",
+      "category": "software_ros2",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "FAN-OUT",
+      "name": "/acquisition/redundant_sensor_array/calibrated_measurements",
+      "kind": "topic",
+      "profile_ids": [
+        "default"
+      ],
+      "status": "proposed",
+      "endpoints": [
+        {
+          "entity_id": "P",
+          "role": "publisher"
+        },
+        {
+          "entity_id": "C-1",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-2",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-3",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-4",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-5",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-6",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-7",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-8",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-9",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-10",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-11",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-12",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-13",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-14",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-15",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-16",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-17",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-18",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-19",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-20",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-21",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-22",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-23",
+          "role": "subscriber"
+        },
+        {
+          "entity_id": "C-24",
+          "role": "subscriber"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "views": [
+    {
+      "id": "FUNC-01",
+      "title": "FUNC view",
+      "viewpoint": "FUNC",
+      "levels": [
+        "L1"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "P"
+      ],
+      "interface_ids": []
+    },
+    {
+      "id": "ROS-01",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "P",
+        "C-1",
+        "C-2",
+        "C-3",
+        "C-4",
+        "C-5",
+        "C-6",
+        "C-7",
+        "C-8",
+        "C-9",
+        "C-10",
+        "C-11",
+        "C-12"
+      ],
+      "interface_ids": [
+        "FAN-OUT"
+      ],
+      "parent_view_id": "FUNC-01"
+    },
+    {
+      "id": "ROS-02",
+      "title": "ROS view",
+      "viewpoint": "ROS",
+      "levels": [
+        "L3"
+      ],
+      "profile_ids": [
+        "default"
+      ],
+      "entity_ids": [
+        "P",
+        "C-13",
+        "C-14",
+        "C-15",
+        "C-16",
+        "C-17",
+        "C-18",
+        "C-19",
+        "C-20",
+        "C-21",
+        "C-22",
+        "C-23",
+        "C-24"
+      ],
+      "interface_ids": [
+        "FAN-OUT"
+      ],
+      "parent_view_id": "FUNC-01"
+    }
+  ]
+}

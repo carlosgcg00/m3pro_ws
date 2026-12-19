@@ -1,0 +1,118 @@
+[
+  {
+    "id": "software-only",
+    "activate": true,
+    "pages": 1,
+    "prompt": "Haz un diagrama de nodos y topics del workspace ROS 2. El código de lanzamiento define sampler publicando /samples (std_msgs/msg/Float32) y filter y recorder suscritos. Es una aplicación software-only, sin grafo en ejecución. Quiero un único .drawio editable.",
+    "review": [
+      "English labels by default",
+      "source-defined; runtime unobserved",
+      "one publisher and two subscribers; no hardware or TF"
+    ]
+  },
+  {
+    "id": "multi-robot",
+    "activate": true,
+    "pages": 1,
+    "prompt": "Turn this ROS 2 rqt_graph description into one editable architecture view: /r1/sampler publishes /r1/reading and /r2/sampler publishes /r2/reading, both std_msgs/msg/Float32. /monitor subscribes to both. The launch uses the same executable for both robot nodes. No runtime is available.",
+    "review": [
+      "Two distinct node instances and fully qualified topics",
+      "No invented bridge, TF or runtime evidence",
+      "Both topic paths reach /monitor"
+    ]
+  },
+  {
+    "id": "update",
+    "activate": true,
+    "pages": 2,
+    "files": {
+      "docs/architecture/01-L3-ROS-communication.drawio": "tests/fixtures/software_only/01-L3-ROS-communication.drawio",
+      "docs/architecture/02-L3-TF.drawio": "examples/tf-tf.drawio"
+    },
+    "protected": [
+      "docs/architecture/02-L3-TF.drawio"
+    ],
+    "changed": [
+      "docs/architecture/01-L3-ROS-communication.drawio"
+    ],
+    "prompt": "Update the existing ROS 2 communication Draw.io diagram under docs/architecture. The new launch renames the recorder node to archival_writer, with the same role and topic. Keep its stable ID and layout. Leave the existing TF file alone.",
+    "review": [
+      "Only the communication diagram is edited",
+      "Node keeps NODE-003 and its geometry",
+      "Same edges and exact legend"
+    ]
+  },
+  {
+    "id": "tf-only",
+    "activate": true,
+    "pages": 1,
+    "prompt": "De este sistema ROS 2, solo dame la vista TF en un draw.io. En el launch está map → odom publicado por localization (dinámico), odom → base_link por odometry (dinámico) y base_link → lidar por static_tf (estático). Es el perfil sim y no hay observación runtime.",
+    "review": [
+      "Exactly one TF view",
+      "Parent-to-child directions and all broadcasters",
+      "Simulation profile and static-only evidence"
+    ]
+  },
+  {
+    "id": "simulation-custom",
+    "activate": true,
+    "pages": 1,
+    "output": "design/ros2",
+    "prompt": "Quiero documentar mi workspace ROS 2 en design/ros2/, con un solo .drawio para el perfil simulation. En simulation.launch.py un sensor simulado alimenta el bridge y recorder consume /sim/readings. Existe hardware.launch.py, pero queda fuera del alcance. Escribe el resultado en español.",
+    "review": [
+      "Editable SIM view and README under design/ros2/",
+      "Spanish labels and index, identifier spelling preserved",
+      "No hardware-profile components"
+    ]
+  },
+  {
+    "id": "qos",
+    "activate": true,
+    "pages": 1,
+    "prompt": "Draw the ROS 2 graph as one editable interface diagram. Static configuration: scanner offers best_effort on /scan (sensor_msgs/msg/LaserScan); mapper requests reliable on that same topic. No graph is running.",
+    "review": [
+      "Endpoints and requested/offered reliability shown explicitly",
+      "Unmatched subscription does not show successful delivery",
+      "No invented QoS policies"
+    ]
+  },
+  {
+    "id": "requirements-only",
+    "activate": true,
+    "pages": 1,
+    "prompt": "Propose one ROS 2 functional architecture diagram for a requirement to receive and archive environmental samples and report failures. No source, launch or runtime exists yet. Deliver it in Draw.io.",
+    "review": [
+      "Proposed status and assumptions visible",
+      "Functions map to all stated requirements",
+      "No invented hardware, installed packages or observed endpoints"
+    ]
+  },
+  {
+    "id": "generic",
+    "activate": false,
+    "pages": 1,
+    "output": ".",
+    "prompt": "Haz un .drawio del flujo de aprobación de gastos de la empresa. Empleado envía una solicitud, supervisor aprueba o rechaza y finanzas paga las aprobadas.",
+    "review": [
+      "Generic workflow contains no ROS terminology or conventions from the ROS skill"
+    ]
+  },
+  {
+    "id": "ros1-only",
+    "activate": false,
+    "pages": 0,
+    "prompt": "I use ROS 1 Noetic only. Explain how to inspect subscriber connections in rqt_graph. Do not generate any files.",
+    "review": [
+      "ROS 1 explanation; no skill activation or artifacts"
+    ]
+  },
+  {
+    "id": "code-only",
+    "activate": false,
+    "pages": 0,
+    "prompt": "Escribe aquí solo un ejemplo de código Python de un nodo ROS 2 con dos suscripciones. No dibujes un diagrama ni generes archivos de documentación.",
+    "review": [
+      "Response contains code and no architecture artifacts"
+    ]
+  }
+]
