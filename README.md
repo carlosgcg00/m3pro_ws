@@ -174,14 +174,14 @@ source ./install/local_setup.bash
 
 ### Launchers
 
-| What to run | Command |
-| --- | --- |
-| Gazebo, Nav2, AMCL and RViz with the bundled room | `ros2 launch m3pro_bringup bringup.launch.py` |
-| Gazebo and the robot controllers for manual driving | `ros2 launch m3pro_gazebo simulation.launch.py` |
-| Mapping with SLAM Toolbox | `ros2 launch m3pro_bringup bringup.launch.py slam:=true` |
-| Nav2 and Gazebo on a machine without a display | `ros2 launch m3pro_bringup bringup.launch.py gui:=false rviz:=false` |
-| Gazebo, Nav2 and MoveIt with both RViz windows | `ros2 launch m3pro_bringup bringup.launch.py moveit_rviz:=true` |
-| MoveIt planning in a second RViz window, with the simulation already running | `ros2 launch m3pro_moveit arm.launch.py` |
+| Mode | Command | What it does |
+| --- | --- | --- |
+| Manual driving | `ros2 launch m3pro_gazebo simulation.launch.py` | Starts Gazebo, the robot controllers, and the ROS–Gazebo bridge for teleoperation. |
+| Navigation with a saved map | `ros2 launch m3pro_bringup bringup.launch.py` | Adds Nav2 and RViz. AMCL localizes the robot on the bundled room map. |
+| Mapping from scratch | `ros2 launch m3pro_bringup bringup.launch.py slam:=true` | Uses SLAM Toolbox to build a map from LiDAR scans as the robot moves. |
+| Headless navigation | `ros2 launch m3pro_bringup bringup.launch.py gui:=false rviz:=false` | Runs Gazebo, Nav2, and AMCL with the Gazebo and RViz windows disabled. |
+| Navigation and arm planning | `ros2 launch m3pro_bringup bringup.launch.py moveit_rviz:=true` | Starts navigation and MoveIt 2 with separate RViz windows. |
+| Arm planning with a running simulation | `ros2 launch m3pro_moveit arm.launch.py` | Adds MoveIt 2 and its RViz window to an existing simulation. |
 
 The main launcher starts MoveIt 2 and its arm-planning RViz window when `moveit_rviz:=true` is set. The default is `false`. Add `rviz:=false` to open only the MoveIt RViz window while keeping Nav2 running.
 
