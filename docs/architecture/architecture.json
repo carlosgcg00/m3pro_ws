@@ -3057,7 +3057,7 @@
       ],
       "scope": "Map server, AMCL and costmap inputs when slam:=false.",
       "question": "Who publishes the occupancy grid and owns map → odom?",
-      "output_filename": "04-L3-ROS-saved-map.drawio",
+      "output_filename": "saved-map.drawio",
       "profile_ids": [
         "saved-map",
         "docker"
@@ -3093,7 +3093,7 @@
       ],
       "scope": "SLAM Toolbox, costmap inputs and map saving when slam:=true.",
       "question": "Who publishes the live occupancy grid and owns map → odom?",
-      "output_filename": "05-L3-ROS-online-slam.drawio",
+      "output_filename": "online-slam.drawio",
       "profile_ids": [
         "online-slam"
       ],
