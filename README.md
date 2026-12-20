@@ -4,6 +4,56 @@ Standalone simulation of the **Yahboom ROSMASTER M3 Pro** on Ubuntu 24.04, ROS 2
 
 Yahboom publishes its ROS 2 Humble documentation for the physical robot in the [official ROSMASTER M3 Pro repository](https://github.com/YahboomTechnology/ROSMASTER-M3PRO). See the [Yahboom Technology GitHub profile](https://github.com/YahboomTechnology) for the manufacturer's other projects.
 
+## Repository structure
+
+```text
+m3pro_ws/
+├── src/                                # ROS 2 packages built with colcon
+│   ├── m3pro_description/              # Robot model
+│   │   ├── urdf/                       # M3Pro.urdf
+│   │   ├── meshes/                     # Robot geometry
+│   │   └── m3pro_description/          # Python helpers for the robot description
+│   ├── m3pro_gazebo/                   # Gazebo simulation
+│   │   ├── launch/                     # Standalone simulation launcher
+│   │   ├── config/                     # ROS–Gazebo bridge and ros2_control controllers
+│   │   ├── worlds/                     # Demo room, Depot, Warehouse, and House
+│   │   └── scripts/                    # Arm and gripper CLI and Depot world setup
+│   ├── m3pro_bringup/                  # Navigation and mapping with Gazebo
+│   │   ├── launch/                     # Main bringup and per-world launchers
+│   │   ├── config/                     # Nav2 and AMCL parameters
+│   │   ├── maps/                       # Bundled demo room occupancy map
+│   │   └── rviz/                       # Navigation and sensor displays
+│   └── m3pro_moveit/                   # MoveIt 2 planning for the arm
+│       ├── launch/                     # Arm planning launcher
+│       └── config/                     # Planning group, named poses, kinematics, and RViz
+├── docs/
+│   ├── architecture/                   # Editable Draw.io diagrams and PNG previews
+│   ├── rosmaster-m3-pro/               # Robot, interfaces, usage, and verification guides
+│   ├── skill_drawio/                   # Draw.io setup for Codex
+│   ├── skill_ros2/                     # ROS 2 engineering skill setup and usage
+│   └── skill_ros2_architecture/        # ROS 2 architecture diagram skill setup
+├── examples/
+│   └── depot/                          # Cube pickup demo and Gazebo models
+├── docker/
+│   └── entrypoint.sh                   # Container startup script
+├── Dockerfile                          # Simulation image
+├── stop.sh                             # Stops simulation processes from this checkout
+├── resources.md                        # External references
+├── submodules/                         # Draw.io and ROS 2 contributor tooling
+├── .agents/skills/                     # Project skills for Codex
+└── .codex/config.toml                  # Project configuration for Codex
+```
+
+`colcon build` generates `./build/`, `./install/`, and `./log/` in the workspace root.
+
+## Features and where they come from
+
+- **Robot model.** The workspace reuses the Yahboom URDF and STL meshes from a pinned revision of `dimwael/yahboom_m3pro_description`. At launch, the model code uses the URDF to generate the Gazebo SDF and adds the simulation plugins and sensors. [Source inventory](./docs/rosmaster-m3-pro/fuentes.md#inventory) · [Model code](./src/m3pro_description/m3pro_description/model.py)
+- **Mecanum drive and sensors.** Gazebo Harmonic's `MecanumDrive` plugin lets the base move sideways, diagonally, and rotate in place. The ROS–Gazebo bridge forwards `/cmd_vel` to the base and brings back odometry, scans from a simulated central LiDAR, and color and depth images from the wrist camera. [Robot and simulation details](./docs/rosmaster-m3-pro/robot.md) · [Bridge configuration](./src/m3pro_gazebo/config/bridge.yaml)
+- **Navigation and mapping.** The repository adapts upstream `nav2_bringup` parameters for the omnidirectional base. By default, AMCL localizes the robot on a saved occupancy map. With `slam:=true`, SLAM Toolbox builds a new map from the LiDAR scans while the robot explores. [Bringup launcher](./src/m3pro_bringup/launch/bringup.launch.py) · [Nav2 configuration](./src/m3pro_bringup/config/nav2.yaml)
+- **Arm and gripper.** Gazebo exposes separate arm and gripper trajectory controllers through `gz_ros2_control`. The `manipulate` command sends preset motions to these controllers. MoveIt 2 adds arm trajectory planning and uses the same arm controller to execute its plans. [Controller configuration](./src/m3pro_gazebo/config/controllers.yaml) · [MoveIt configuration](./src/m3pro_moveit/config/moveit.yaml)
+- **Worlds and maps.** The demo room and its map were created for this workspace. Depot and Warehouse reuse world definitions from `nav2_minimal_tb4_sim` and matching maps from `nav2_bringup`, with scene assets retrieved from Gazebo Fuel. House adapts the ROBOTIS TurtleBot3 world and starts SLAM Toolbox to build its map. The Depot pickup demo adds a cube and stand defined in this repository. [World credits](./src/m3pro_gazebo/worlds/THIRD_PARTY_NOTICES.md) · [Depot example](./examples/depot/)
+
 ## Install
 
 ### Install ROS 2 Jazzy Desktop
@@ -91,7 +141,7 @@ sudo rosdep init
 rosdep update
 rosdep check --from-paths src --ignore-src --rosdistro jazzy
 colcon build --base-paths src --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
-source install/local_setup.bash
+source ./install/local_setup.bash
 ```
 
 The repository includes the URDF, meshes, demo world, and map. The package manifests define the dependencies checked by `rosdep`.
@@ -111,7 +161,7 @@ In a second terminal, move the simulated arm and gripper:
 docker exec m3pro m3pro-entrypoint ros2 run m3pro_gazebo manipulate demo
 ```
 
-The image includes the workspace and its dependencies. See the [Docker usage guide](docs/rosmaster-m3-pro/uso.md#docker) for WSLg windows, inspection commands, and shutdown.
+The image includes the workspace and its dependencies. See the [Docker usage guide](./docs/rosmaster-m3-pro/uso.md#docker) for WSLg windows, inspection commands, and shutdown.
 
 ## Run and try the robot
 
@@ -119,7 +169,7 @@ Source Jazzy and the workspace in each terminal, from the repository root.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source install/local_setup.bash
+source ./install/local_setup.bash
 ```
 
 ### Launchers
@@ -198,7 +248,7 @@ arm_joint arm1_Joint   0.0     # Point forward again
 
 ### See the camera and save a photo
 
-In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [Installation dependencies](#install-dependencies) · [RGB and depth topics](docs/rosmaster-m3-pro/uso.md#view-the-simulated-camera)
+In RViz, enable **RGB Camera** or **Depth Camera** in **Displays**. The camera follows the arm. For a PNG capture, use the ROS image viewer and right-click the image. [Installation dependencies](#install-dependencies) · [RGB and depth topics](./docs/rosmaster-m3-pro/uso.md#view-the-simulated-camera)
 
 ```bash
 ros2 run image_view image_view --ros-args \
@@ -214,7 +264,7 @@ From the root of the built workspace, load Jazzy and the workspace, then run one
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source install/local_setup.bash
+source ./install/local_setup.bash
 ```
 
 | Scene | Command | Start in Gazebo `(x, y, z)` in metres | Map at startup |
@@ -224,41 +274,34 @@ source install/local_setup.bash
 | Warehouse | `ros2 launch m3pro_bringup warehouse.launch.xml` | `(0.0, 0.0, 0.01)` | `warehouse.yaml` from Nav2 |
 | House | `ros2 launch m3pro_bringup house.launch.py` | `(-2.0, -0.5, 0.01)` | Generated by SLAM Toolbox |
 
-All four start with yaw `0` rad. The House position follows the ROBOTIS Gazebo launcher used in the TurtleBot3 exercise. Drive the M3 Pro around the house to build the map from its LiDAR. The other three launchers also accept `slam:=true` to map from scratch. [Driving and saving maps](docs/rosmaster-m3-pro/uso.md#simulation-navigation-and-mapping)
+All four start with yaw `0` rad. The House position follows the ROBOTIS Gazebo launcher used in the TurtleBot3 exercise. Drive the M3 Pro around the house to build the map from its LiDAR. The other three launchers also accept `slam:=true` to map from scratch. [Driving and saving maps](./docs/rosmaster-m3-pro/uso.md#simulation-navigation-and-mapping)
 
-The world files are installed from [`src/m3pro_gazebo/worlds/`](src/m3pro_gazebo/worlds). The House launcher finds the models and textures through the ROS package index. On the first run, Depot downloads about 82 MB from Gazebo Fuel into `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. Gazebo also retrieves Warehouse props from Fuel. If model downloads delay controller startup, wait for the world to load and relaunch with the populated cache. [World credits and licenses](src/m3pro_gazebo/worlds/THIRD_PARTY_NOTICES.md)
+The world files are installed from [`./src/m3pro_gazebo/worlds/`](./src/m3pro_gazebo/worlds/). The House launcher finds the models and textures through the ROS package index. On the first run, Depot downloads about 82 MB from Gazebo Fuel into `${XDG_CACHE_HOME:-$HOME/.cache}/m3pro-depot`. Gazebo also retrieves Warehouse props from Fuel. If model downloads delay controller startup, wait for the world to load and relaunch with the populated cache. [World credits and licenses](./src/m3pro_gazebo/worlds/THIRD_PARTY_NOTICES.md)
 
 ### Pick up a cube in Depot
 
 With the robot and arm in their initial poses, run the pickup in a second sourced terminal. Restart Depot first if you have already driven the robot or moved the arm.
 
 ```bash
-bash examples/depot/pick_cube.sh --fast
+bash ./examples/depot/pick_cube.sh --fast
 ```
 
 The script spawns a 30 mm cube and its stand, then opens, approaches, closes and lifts. It confirms the pickup by measuring the cube height in Gazebo. Omit `--fast` for slower arm movements.
 
 ### Stop the launch
 
-Use **Ctrl+C** in the terminal running the launcher. Run `./stop.sh --dry-run` to see which processes belong to this checkout and `./stop.sh` to stop them. [Stopping the simulation](docs/rosmaster-m3-pro/uso.md#stop-the-simulation)
+Use **Ctrl+C** in the terminal running the launcher. Run `./stop.sh --dry-run` to see which processes belong to this checkout and `./stop.sh` to stop them. [Stopping the simulation](./docs/rosmaster-m3-pro/uso.md#stop-the-simulation)
 
-Earlier tests also covered a completed Nav2 goal, a custom occupancy map, SLAM map generation, MoveIt trajectory execution, and Docker on WSL2. [Test results](docs/rosmaster-m3-pro/verificacion.md)
+Earlier tests also covered a completed Nav2 goal, a custom occupancy map, SLAM map generation, MoveIt trajectory execution, and Docker on WSL2. [Test results](./docs/rosmaster-m3-pro/verificacion.md)
 
-## Packages and documentation
+## Documentation
 
-| Package | Contents |
-| --- | --- |
-| `m3pro_description` | URDF, meshes, and model generation for ROS 2 and Gazebo |
-| `m3pro_gazebo` | World definitions, LiDAR and RGB-D bridge, arm and gripper controllers, and motion CLI |
-| `m3pro_bringup` | Nav2, AMCL, SLAM, RViz configuration, and occupancy map |
-| `m3pro_moveit` | Arm group, named poses, kinematics, OMPL, and MoveIt RViz profile |
-
-- [Architecture diagrams and launch profiles](docs/architecture/README.md)
-- [Robot components, simulation physics, and controllers](docs/rosmaster-m3-pro/robot.md)
-- [ROS 2 topics, services, and actions](docs/rosmaster-m3-pro/interfaces.md)
-- [Adaptation from Humble to Jazzy](docs/rosmaster-m3-pro/migracion-jazzy.md)
-- [Usage and integration into another workspace](docs/rosmaster-m3-pro/uso.md)
-- [Resources for the M3 Pro and this simulation](resources.md)
-- [Sources, downloads, and licenses](docs/rosmaster-m3-pro/fuentes.md)
-- [Verification and known limitations](docs/rosmaster-m3-pro/verificacion.md)
-- [Install and use Draw.io in Codex](docs/skill_drawio/installation.md)
+- [Architecture diagrams and launch profiles](./docs/architecture/README.md)
+- [Robot components, simulation physics, and controllers](./docs/rosmaster-m3-pro/robot.md)
+- [ROS 2 topics, services, and actions](./docs/rosmaster-m3-pro/interfaces.md)
+- [Adaptation from Humble to Jazzy](./docs/rosmaster-m3-pro/migracion-jazzy.md)
+- [Usage and integration into another workspace](./docs/rosmaster-m3-pro/uso.md)
+- [Resources for the M3 Pro and this simulation](./resources.md)
+- [Sources, downloads, and licenses](./docs/rosmaster-m3-pro/fuentes.md)
+- [Verification and known limitations](./docs/rosmaster-m3-pro/verificacion.md)
+- [Install and use Draw.io in Codex](./docs/skill_drawio/installation.md)
