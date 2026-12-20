@@ -8,13 +8,13 @@ The editable views in `docs/architecture/` describe the current ROS 2 Jazzy and 
 
 | ID | Viewpoint / level | Question | Profiles | Parent | Artifacts |
 | --- | --- | --- | --- | --- | --- |
-| CTX-01 | Context / L0–L1 | Which responsibilities belong to the simulation, Nav2 and MoveIt? | All | — | [Draw.io](system-overview.drawio) · [PNG](system-overview.png) |
-| DEP-01 | Deployment / L2 | What starts from each entry point, and where does Controller Manager run? | All | CTX-01 | [Draw.io](launch-and-deployment.drawio) · [PNG](launch-and-deployment.png) |
-| ROS-01 | Communication / L3 | How does Nav2 deliver a velocity command to Gazebo? | Saved map, online SLAM, Docker | CTX-01 | [Draw.io](base-navigation.drawio) · [PNG](base-navigation.png) |
-| ROS-02 | Communication / L3 | Who publishes the saved occupancy grid and `map → odom`? | Saved map, Docker | ROS-01 | [Draw.io](saved-map.drawio) · [PNG](saved-map.png) |
-| ROS-03 | Communication / L3 | Who publishes the live occupancy grid and `map → odom`? | Online SLAM | ROS-01 | [Draw.io](online-slam.drawio) · [PNG](online-slam.png) |
-| ROS-04 | Communication / L3 | Which actions drive the simulated arm and gripper? | All, with the MoveIt overlay identified | CTX-01 | [Draw.io](arm-manipulation.drawio) · [PNG](arm-manipulation.png) |
-| TF-01 | Coordinate frames / L3 | Which transforms connect odometry to the LiDAR and RGB-D optical frame? | All | CTX-01 | [Draw.io](tf-and-sensors.drawio) · [PNG](tf-and-sensors.png) |
+| CTX-01 | Context / L0–L1 | Which responsibilities belong to the simulation, Nav2 and MoveIt? | All | — | [system-overview.png](system-overview.png) |
+| DEP-01 | Deployment / L2 | What starts from each entry point, and where does Controller Manager run? | All | CTX-01 | [launch-and-deployment.png](launch-and-deployment.png) |
+| ROS-01 | Communication / L3 | How does Nav2 deliver a velocity command to Gazebo? | Saved map, online SLAM, Docker | CTX-01 | [base-navigation.png](base-navigation.png) |
+| ROS-02 | Communication / L3 | Who publishes the saved occupancy grid and `map → odom`? | Saved map, Docker | ROS-01 | [saved-map.png](saved-map.png) |
+| ROS-03 | Communication / L3 | Who publishes the live occupancy grid and `map → odom`? | Online SLAM | ROS-01 | [online-slam.png](online-slam.png) |
+| ROS-04 | Communication / L3 | Which actions drive the simulated arm and gripper? | All, with the MoveIt overlay identified | CTX-01 | [arm-manipulation.png](arm-manipulation.png) |
+| TF-01 | Coordinate frames / L3 | Which transforms connect odometry to the LiDAR and RGB-D optical frame? | All | CTX-01 | [tf-and-sensors.png](tf-and-sensors.png) |
 
 ![System overview of the ROSMASTER M3 Pro simulation](system-overview.png)
 
