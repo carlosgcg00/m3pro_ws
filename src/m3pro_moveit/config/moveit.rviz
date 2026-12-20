@@ -1,6 +1,8 @@
 Panels:
   - Class: rviz_common/Displays
     Name: Displays
+  - Class: m3pro_moveit/Gripper
+    Name: Gripper
 Visualization Manager:
   Class: ""
   Displays:

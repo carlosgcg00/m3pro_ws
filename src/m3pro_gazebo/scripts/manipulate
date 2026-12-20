@@ -50,24 +50,35 @@ def send_trajectory(node, controller, positions):
         client.destroy()
 
 
+def gripper_positions(opening_percent):
+    travel = GRIPPER_OPEN_POSITION - GRIPPER_CLOSED_POSITION
+    position = GRIPPER_CLOSED_POSITION + travel * (opening_percent / 100.0)
+    return {joint: position * multiplier for joint, multiplier in GRIPPER_JOINTS.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["flex", "straighten", "open", "close", "demo"])
+    parser.add_argument("command", choices=["flex", "straighten", "open", "close", "aperture", "demo"])
+    parser.add_argument("percent", nargs="?", type=float, help="Gripper opening for aperture (0 to 100).")
     args = parser.parse_args()
+    if args.command == "aperture":
+        if args.percent is None or not 0 <= args.percent <= 100:
+            parser.error("aperture requires a percentage between 0 and 100")
+    elif args.percent is not None:
+        parser.error("only aperture accepts a percentage")
+
     motions = {
         "flex": ("arm_controller", {"arm2_Joint": 0.35, "arm3_Joint": 0.50}, "Arm flexed."),
         "straighten": ("arm_controller", {"arm2_Joint": 0.0, "arm3_Joint": 0.0}, "Arm straightened."),
-        "open": (
-            "gripper_controller",
-            {joint: GRIPPER_OPEN_POSITION * multiplier for joint, multiplier in GRIPPER_JOINTS.items()},
-            "Gripper opened.",
-        ),
-        "close": (
-            "gripper_controller",
-            {joint: GRIPPER_CLOSED_POSITION * multiplier for joint, multiplier in GRIPPER_JOINTS.items()},
-            "Gripper closed.",
-        ),
+        "open": ("gripper_controller", gripper_positions(100), "Gripper opened."),
+        "close": ("gripper_controller", gripper_positions(0), "Gripper closed."),
     }
+    if args.command == "aperture":
+        motions["aperture"] = (
+            "gripper_controller",
+            gripper_positions(args.percent),
+            f"Gripper opening set to {args.percent:g}%.",
+        )
     commands = ["flex", "open", "close"] if args.command == "demo" else [args.command]
     rclpy.init()
     node = rclpy.create_node("m3pro_manipulate")

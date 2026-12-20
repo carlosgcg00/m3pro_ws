@@ -1,11 +1,13 @@
-"""Run the simulation with Nav2 and optional RViz."""
+"""Run the simulation with Nav2 and optional MoveIt 2."""
 from ament_index_python.packages import get_package_prefix, get_package_share_path
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EqualsSubstitution, IfElseSubstitution, LaunchConfiguration, PythonExpression
+from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
 from nav2_common.launch import RewrittenYaml
 
 
@@ -27,6 +29,9 @@ def generate_launch_description():
     arguments = [
         DeclareLaunchArgument("gui", default_value="true", description="Show the Gazebo window."),
         DeclareLaunchArgument("rviz", default_value="true", description="Start RViz for navigation."),
+        DeclareLaunchArgument(
+            "moveit_rviz", default_value="false", description="Start MoveIt 2 and its arm-planning RViz window.",
+        ),
         DeclareLaunchArgument(
             "rviz_config", default_value=str(local / "rviz" / "navigation.rviz"),
             description="Path to the RViz configuration file.",
@@ -80,6 +85,17 @@ def generate_launch_description():
             arguments=["-d", LaunchConfiguration("rviz_config")],
             parameters=[{"use_sim_time": True}],
             condition=IfCondition(LaunchConfiguration("rviz")),
+        ),
+        GroupAction(
+            condition=IfCondition(LaunchConfiguration("moveit_rviz")),
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        PathJoinSubstitution([FindPackageShare("m3pro_moveit"), "launch", "arm.launch.py"])
+                    ),
+                    launch_arguments={"rviz": "true"}.items(),
+                ),
+            ],
         ),
     ]
     return LaunchDescription([*arguments, GroupAction(processes)])

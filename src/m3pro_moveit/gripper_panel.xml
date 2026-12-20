@@ -1,0 +1,5 @@
+<library path="m3pro_gripper_panel">
+  <class name="m3pro_moveit/Gripper" type="m3pro_moveit::GripperPanel" base_class_type="rviz_common::Panel">
+    <description>Set the simulated M3 Pro gripper opening as a percentage.</description>
+  </class>
+</library>

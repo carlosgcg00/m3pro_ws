@@ -6,10 +6,17 @@
   <maintainer email="m3pro@example.org">M3 Pro Workspace</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>qtbase5-dev</build_depend>
+  <depend>ament_index_cpp</depend>
+  <depend>pluginlib</depend>
+  <depend>rviz_common</depend>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>libqt5-core</exec_depend>
+  <exec_depend>libqt5-widgets</exec_depend>
   <exec_depend>m3pro_description</exec_depend>
+  <exec_depend>m3pro_gazebo</exec_depend>
   <exec_depend>moveit_ros_move_group</exec_depend>
   <exec_depend>moveit_kinematics</exec_depend>
   <exec_depend>moveit_planners_ompl</exec_depend>

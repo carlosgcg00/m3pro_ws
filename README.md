@@ -180,7 +180,10 @@ source ./install/local_setup.bash
 | Gazebo and the robot controllers for manual driving | `ros2 launch m3pro_gazebo simulation.launch.py` |
 | Mapping with SLAM Toolbox | `ros2 launch m3pro_bringup bringup.launch.py slam:=true` |
 | Nav2 and Gazebo on a machine without a display | `ros2 launch m3pro_bringup bringup.launch.py gui:=false rviz:=false` |
+| Gazebo, Nav2 and MoveIt with both RViz windows | `ros2 launch m3pro_bringup bringup.launch.py moveit_rviz:=true` |
 | MoveIt planning in a second RViz window, with the simulation already running | `ros2 launch m3pro_moveit arm.launch.py` |
+
+The main launcher starts MoveIt 2 and its arm-planning RViz window when `moveit_rviz:=true` is set. The default is `false`. Add `rviz:=false` to open only the MoveIt RViz window while keeping Nav2 running.
 
 Use one simulation launcher at a time. Check startup in a second terminal.
 
