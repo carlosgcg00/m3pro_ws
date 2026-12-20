@@ -192,6 +192,22 @@ ros2 lifecycle get /bt_navigator  # With Nav2 running
 
 Expect active arm and gripper controllers, a scan from `sim_laser`, and an `active` navigator when using the Nav2 launcher. In RViz, enable **LaserScan** to see the returns. Select **Nav2 Goal** and drag the arrow in free space to set a destination and heading. The robot starts at `(0, 0)` in the bundled map. Use **2D Pose Estimate** to reset localization.
 
+### Choose the Nav2 drive style
+
+Use `drive_style` with `bringup.launch.py` to select the motion model for Nav2's MPPI controller.
+
+| `drive_style` | Navigation behavior |
+| --- | --- |
+| `configured` (default) | Uses the model in `params_file`. The bundled `nav2.yaml` uses `Omni`. |
+| `omni` | Selects `Omni`, which allows sideways motion during navigation. |
+| `diff_drive` | Selects `DiffDrive`, the differential-drive model. Nav2 moves forward, backward, and turns without commanding sideways motion. |
+
+```bash
+ros2 launch m3pro_bringup bringup.launch.py drive_style:=diff_drive
+```
+
+The Mecanum base can still move sideways when driven manually.
+
 ### Drive the Mecanum base
 
 Use the Gazebo-only launcher or cancel the current Nav2 goal before driving manually. Linear speeds are in m/s and angular speed is in rad/s. Paste this function into the second terminal to send a short movement followed by a stop.

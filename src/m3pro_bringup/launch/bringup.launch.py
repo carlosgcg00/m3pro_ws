@@ -4,14 +4,26 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch.substitutions import EqualsSubstitution, IfElseSubstitution, LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
     local = get_package_share_path("m3pro_bringup")
     gazebo = get_package_share_path("m3pro_gazebo")
     nav2 = get_package_share_path("nav2_bringup")
+    drive_style = LaunchConfiguration("drive_style")
+    params_file = LaunchConfiguration("params_file")
+    motion_model = IfElseSubstitution(EqualsSubstitution(drive_style, "diff_drive"), "DiffDrive", "Omni")
+    nav2_params = IfElseSubstitution(
+        EqualsSubstitution(drive_style, "configured"),
+        params_file,
+        RewrittenYaml(
+            source_file=params_file,
+            param_rewrites={"controller_server.ros__parameters.FollowPath.motion_model": motion_model},
+        ),
+    )
     arguments = [
         DeclareLaunchArgument("gui", default_value="true", description="Show the Gazebo window."),
         DeclareLaunchArgument("rviz", default_value="true", description="Start RViz for navigation."),
@@ -30,6 +42,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "params_file", default_value=str(local / "config" / "nav2.yaml"),
             description="Path to the Nav2 and localization or SLAM parameters.",
+        ),
+        DeclareLaunchArgument(
+            "drive_style", default_value="configured", choices=["configured", "omni", "diff_drive"],
+            description="MPPI drive style. 'configured' uses params_file (omni in the bundled config).",
         ),
         DeclareLaunchArgument(
             "world", default_value=str(gazebo / "worlds" / "demo_room.sdf"),
@@ -55,7 +71,7 @@ def generate_launch_description():
             launch_arguments={
                 "slam": PythonExpression(["'", LaunchConfiguration("slam"), "'.lower() == 'true'"]),
                 "map": LaunchConfiguration("map"),
-                "params_file": LaunchConfiguration("params_file"), "use_sim_time": "true",
+                "params_file": nav2_params, "use_sim_time": "true",
                 "use_composition": "False", "autostart": "true",
             }.items(),
         ),
