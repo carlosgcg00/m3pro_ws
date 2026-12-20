@@ -1,4 +1,4 @@
-# Jazzy nav2_bringup defaults adapted to the M3 Pro demo. See docs/fuentes.md.
+# Jazzy nav2_bringup defaults adapted to the M3 Pro demo. See docs/rosmaster-m3-pro/sources.md.
 amcl:
   ros__parameters:
     set_initial_pose: true

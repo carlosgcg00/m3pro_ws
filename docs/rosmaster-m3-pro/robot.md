@@ -1,6 +1,6 @@
 # ROSMASTER M3 Pro technical overview
 
-The Yahboom ROSMASTER M3 Pro is a mobile manipulator with an omnidirectional base, a servo arm and a wrist-mounted RGB-D camera. Yahboom supplies ROS 2 Humble software for the physical robot. This workspace runs the model on ROS 2 Jazzy and Gazebo Harmonic. [Yahboom specifications](https://www.yahboom.store/products/rosmaster-m3-pro) · [Jazzy adaptation](migracion-jazzy.md)
+The Yahboom ROSMASTER M3 Pro is a mobile manipulator with an omnidirectional base, a servo arm and a wrist-mounted RGB-D camera. Yahboom supplies ROS 2 Humble software for the physical robot. This workspace runs the model on ROS 2 Jazzy and Gazebo Harmonic. [Yahboom specifications](https://www.yahboom.store/products/rosmaster-m3-pro) · [Jazzy adaptation](jazzy-migration.md)
 
 ## Components
 
@@ -12,7 +12,7 @@ The Yahboom ROSMASTER M3 Pro is a mobile manipulator with an omnidirectional bas
 | RGB-D camera | Orbbec DaBai DCW2 above the gripper. The physical driver can publish RGB, depth, infrared and point clouds. | A virtual sensor on the `DCW2` mount follows the arm. It publishes 640 × 400 RGB and depth images at 10 Hz of simulation time, plus camera intrinsics. |
 | Onboard computer | Raspberry Pi 5 or Jetson, depending on the kit. | The host runs Gazebo and the ROS 2 nodes. |
 
-[Hardware and kit specifications](https://www.yahboom.store/products/rosmaster-m3-pro) · [DaBai DCW2 driver and streams](https://www.yahboom.net/study/ROSMASTER-M3PRO/15818/) · [Simulation model](../../src/m3pro_description/m3pro_description/model.py) · [ROS camera topics](uso.md#view-the-simulated-camera)
+[Hardware and kit specifications](https://www.yahboom.store/products/rosmaster-m3-pro) · [DaBai DCW2 driver and streams](https://www.yahboom.net/study/ROSMASTER-M3PRO/15818/) · [Simulation model](../../src/m3pro_description/m3pro_description/model.py) · [ROS camera topics](usage.md#view-the-simulated-camera)
 
 ## Physics
 

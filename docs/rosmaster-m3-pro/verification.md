@@ -21,7 +21,7 @@ Reference environment checked on 15/12/2026. Ubuntu 24.04.5 on WSL2, ROS 2 Jazzy
 
 The pickup check covers the supplied cube on its stand and the documented arm poses. MoveIt may log `No 3D sensor plugin(s) defined for octomap updates` because its scene uses the robot geometry and explicitly added objects.
 
-To check another installation, follow the [usage guide](uso.md) and run:
+To check another installation, follow the [usage guide](usage.md) and run:
 
 ```bash
 ros2 control list_controllers

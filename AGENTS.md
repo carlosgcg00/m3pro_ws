@@ -41,7 +41,7 @@ Use four spaces and `snake_case` in Python. Use two spaces for YAML and launch X
 
 ## Testing
 
-The simulation packages have no automated test suite or coverage threshold. Follow `docs/rosmaster-m3-pro/verificacion.md` for runtime checks. Start the affected launcher, check `ros2 control list_controllers`, and confirm `/scan` publishes. For navigation changes, complete a Nav2 goal. For manipulation changes, execute an arm or gripper motion.
+The simulation packages have no automated test suite or coverage threshold. Follow `docs/rosmaster-m3-pro/verification.md` for runtime checks. Start the affected launcher, check `ros2 control list_controllers`, and confirm `/scan` publishes. For navigation changes, complete a Nav2 goal. For manipulation changes, execute an arm or gripper motion.
 
 ## Commits and Pull Requests
 
