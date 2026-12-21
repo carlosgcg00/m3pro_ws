@@ -1,15 +1,5 @@
 # Repository Guidelines
 
-## Change Approval Policy
-
-- Before modifying any file, explain what you intend to change and why.
-- List the files that will be affected.
-- Show a proposed diff whenever possible.
-- Wait for my explicit approval before applying any changes.
-- Request new approval if the scope of the changes expands.
-- You may read files and analyze code without asking for permission.
-- Do not commit or push changes without my explicit authorization.
-
 ## Project Structure
 
 This workspace simulates the Yahboom ROSMASTER M3 Pro on Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic. The four `ament_cmake` packages live under `src/`.
