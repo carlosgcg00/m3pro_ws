@@ -1,4 +1,4 @@
-"""Map the House world with the M3 Pro."""
+"""Launch the House world with a saved map or optional SLAM."""
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
 from launch.actions import (
@@ -19,6 +19,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="true", description="Show Gazebo."),
         DeclareLaunchArgument("rviz", default_value="true", description="Start RViz."),
+        DeclareLaunchArgument("slam", default_value="false", description="Build a new map with SLAM Toolbox."),
         DeclareLaunchArgument("x_pose", default_value="-2.0", description="Spawn X in Gazebo (m)."),
         DeclareLaunchArgument("y_pose", default_value="-0.5", description="Spawn Y in Gazebo (m)."),
         GroupAction([
@@ -30,7 +31,8 @@ def generate_launch_description():
                     **{name: LaunchConfiguration(name) for name in ("gui", "rviz", "x_pose", "y_pose")},
                     "world": str(gazebo / "worlds" / "house.world"),
                     "world_name": "house",
-                    "slam": "true",
+                    "slam": LaunchConfiguration("slam"),
+                    "map": str(bringup / "maps" / "house_map.yaml"),
                 }.items(),
             ),
         ]),
