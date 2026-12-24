@@ -6,8 +6,8 @@ robot_description_kinematics:
     position_only_ik: true
 
 robot_description_planning:
-  default_velocity_scaling_factor: 0.15
-  default_acceleration_scaling_factor: 0.15
+  default_velocity_scaling_factor: 0.50
+  default_acceleration_scaling_factor: 0.50
   joint_limits:
     arm1_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
     arm2_Joint: {has_acceleration_limits: true, max_acceleration: 1.0}
